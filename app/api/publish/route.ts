@@ -1,9 +1,11 @@
 import { NextResponse } from 'next/server'
+import { cookies } from 'next/headers'
 import { revalidatePath } from 'next/cache'
 import { profileSchema } from '@/lib/schema'
 import { createProfile, setStatus } from '@/lib/db/profiles'
 import { claimHandles } from '@/lib/publish/handles'
 import { hashToken, newEditToken } from '@/lib/publish/token'
+import { ADMIN_COOKIE, canPublish } from '@/lib/publish/gate'
 
 export const runtime = 'nodejs'
 
@@ -15,6 +17,11 @@ export const runtime = 'nodejs'
  * student; causes go to the server log.
  */
 export async function POST(req: Request) {
+  // Before the official launch only the admin may publish (lib/publish/gate.ts).
+  // The button is hidden too, but the rule lives here, where it cannot be skipped.
+  if (!canPublish((await cookies()).get(ADMIN_COOKIE)?.value)) {
+    return NextResponse.json({ error: 'النشر غير متاح حاليًا، وسيُفتح عند الإطلاق الرسمي.' }, { status: 403 })
+  }
   const body = await req.json().catch(() => null)
   const parsed = profileSchema.safeParse(body?.profile)
   if (!parsed.success) {

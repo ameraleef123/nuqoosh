@@ -6,7 +6,7 @@
 
 ---
 
-**Project:** Nuqush
+**Project:** Nuqoosh
 **Generated:** 2026-09-08 13:43:46
 **Category:** Luxury/Premium Brand
 **Design Dials:** Motion 7/10 (Standard)
@@ -234,14 +234,14 @@ Before delivering any UI code, verify:
 ---
 ---
 
-# PART 2 — Nuqush Reconciliation (authoritative)
+# PART 2 — Nuqoosh Reconciliation (authoritative)
 
 > Part 1 above is the raw `--design-system` output (kept verbatim for provenance). The generator classified the brief as **Luxury/Premium Brand** and proposed Liquid Glass + Cormorant/Montserrat + black/gold. The brief overrides three things: the style spec is the skill's **Glassmorphism** entry (not Liquid Glass), the type system is **Arabic-first**, and the audience is a 19-year-old student, not a luxury shopper. Everything in Part 2 wins over Part 1. Spacing scale, shadow depths, anti-patterns, and the pre-delivery checklist from Part 1 remain in force.
 
 ## 2.1 Brand
 
 - **Name:** نُقوش — "inscriptions". Visual anchor: ink on paper, Petra sandstone, Nabataean carving. Arabic-first at first glance.
-- **Wordmark:** Amiri 700 (calligraphic, Naskh) rendered to SVG, light + dark variants, with the damma (ُ) on the ن as the single ornamental detail. Latin "Nuqush" is a small IBM Plex Sans label under it, never the primary mark.
+- **Wordmark:** Amiri 700 (calligraphic, Naskh) rendered to SVG, light + dark variants, with the damma (ُ) on the ن as the single ornamental detail. Latin "Nuqoosh" is a small IBM Plex Sans label under it, never the primary mark.
 - **Voice:** colloquial, warm, second person, no form-speak.
 
 ## 2.2 Palette (measured with `scripts/contrast.py`; every pair listed is ≥4.5:1)
@@ -362,7 +362,7 @@ Hard rules: `prefers-reduced-motion: reduce` → no tweens are created at all (f
 - Touch targets ≥ 44px; web minimum 24px only for inline links.
 - Focus: `outline: 2px solid var(--color-ring); outline-offset: 2px` on every interactive element. `cursor: pointer` on everything clickable.
 
-## 2.7 Nuqush additions to the pre-delivery checklist
+## 2.7 Nuqoosh additions to the pre-delivery checklist
 
 - [ ] No-experience fixture renders with **no** empty section / heading / gap / nudge
 - [ ] Phone absent from the DOM when empty

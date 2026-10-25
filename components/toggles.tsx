@@ -12,12 +12,20 @@ const BTN =
   'transition-colors duration-200 hover:border-[var(--nq-border-strong)] cursor-pointer'
 
 /** One click switches dir, lang, fonts, numerals, icon mirroring and content. */
-export function LangToggle({ className }: { className?: string }) {
+export function LangToggle({ className, compact = false }: { className?: string; compact?: boolean }) {
   const { lang, toggle } = useLang()
   return (
-    <button type="button" onClick={toggle} className={cn(BTN, className)} lang={lang === 'ar' ? 'en' : 'ar'}>
+    <button
+      type="button"
+      onClick={toggle}
+      className={cn(BTN, className)}
+      lang={lang === 'ar' ? 'en' : 'ar'}
+      aria-label={compact ? t('toggleLang', lang) : undefined}
+    >
       <Languages size={18} aria-hidden="true" />
-      <span>{t('toggleLang', lang)}</span>
+      {/* `compact` keeps the icon alone on narrow screens; on a phone a site
+          bar holding a name, two toggles and a menu has no room for a word. */}
+      <span className={compact ? 'hidden sm:inline' : undefined}>{t('toggleLang', lang)}</span>
     </button>
   )
 }

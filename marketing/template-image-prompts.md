@@ -1,4 +1,4 @@
-# برومتات توليد صور القوالب (٢٢ قالب)
+# برومتات توليد صور القوالب (٢٥ قالب)
 
 برومت جاهز لكل قالب، تنسخه بأي أداة توليد صور (Midjourney / DALL·E / Leonardo / Firefly…) وتطلع صورة تمثّل هوية القالب لبوستات إنستغرام ("اختار قالبك").
 
@@ -8,6 +8,8 @@
 3. المقاس المقترح **٤:٥ عمودي** (أنسب لإنستغرام). بـMidjourney زيد `--ar 4:5`.
 
 > **بديل أسرع:** عندي القوالب مرندرة فعلاً — أقدر آخذلك لقطة حقيقية لكل قالب بدل الصور المولّدة لو بتفضّل. بس هدول البرومتات لو بدك صور مود/إعلانية أنيقة.
+
+> **آخر تحديث: ٤ تشرين الأول ٢٠٢٦.** انضافت إيمان وزِئبق وكاسيت، واتحدّثت برومتات القوالب اللي تغيّر شكلها من وقتها (صقيع، فجر، حبر، بادِرة، رَفيف، مُحيط، مَدى، تسلا، نيويورك، فن، مَجلِس).
 
 ---
 
@@ -25,9 +27,11 @@ no text, no watermark, no UI elements, high detail, 4:5 vertical --ar 4:5
 
 ### ١. صقيع — Frost
 ```
-A frosted glass surface with delicate ice crystals and fine falling snow,
-pale ice-blue and white palette (#CFE9FF, #E6F0FF, #1D5FBF), two soft pastel
-light orbs, crisp clean minimal, bright airy studio light, calm and clear.
+A frosted glass window pane with icicles hanging along its top edge and
+feathery frost ferns growing in from the corners, fine snowflakes falling
+behind the glass, pale ice-blue and white palette (#CFE9FF, #E6F0FF, #1D5FBF),
+a soft round clearing in the frost at the centre, crisp, clean, bright airy
+winter light, calm and clear.
 ```
 
 ### ٢. بلّور — Crystal
@@ -47,44 +51,49 @@ editorial, matte, no gloss.
 
 ### ٤. فجر — Dawn
 ```
-A dawn horizon where deep indigo night (#1E1838) melts into a peach sunrise
-(#FFB88C), a thin glowing band of first light, tiny silhouetted birds,
-serene cinematic gradient sky, quiet and hopeful, minimal.
+A wide dawn horizon where deep indigo night (#1E1838) melts into a peach
+sunrise (#FFB88C), the sun's rays fanning up from the horizon line, a row of
+tall pine trees in silhouette bending in the wind along the bottom with soft
+mist lying beneath them, a small flock of birds in the upper sky, serene,
+cinematic, quiet and hopeful.
 ```
 
 ### ٥. نسيم — Breeze
 ```
-Colorful paper kites climbing a saturated blue sky (#BCD9F2), soft white clouds
-drifting past, kite strings trailing gently downward, deep blue accent (#0B4F8A),
-light and airy, cheerful, spacious, soft daylight.
+Colorful paper kites climbing a clear blue sky (#86BBE8 fading to #D9ECFB at
+the horizon), soft white cumulus clouds drifting past, a small flock of birds,
+hazy blue hills along the bottom edge, kite strings trailing gently downward,
+deep blue accent (#0B4F8A), light and airy, cheerful, spacious, soft daylight.
 ```
 
 ### ٦. حبر — Ink
 ```
-A single drop of violet-grey ink blooming in deep black water (#0F0D17),
-soft ambient ink-blot clouds, a whisper of lavender (#A99CFF), elegant editorial,
-high contrast, quiet, refined minimal.
+A sheet of ink-black writing paper (#0F0D17) ruled with faint lines and a
+margin line, one bold sweeping reed-pen stroke of violet ink across the top,
+ink pools bleeding into the paper fibres and a fine splatter, a whisper of
+lavender (#A99CFF), elegant editorial calligraphy mood, high contrast, refined.
 ```
 
 ### ٧. بادِرة — Sprout
 ```
-A tiny green sprout breaking through soil with a golden wheat field along the
-bottom edge, fresh leaf-green mesh (#CFE8D2, #E4F0D6), forest-green accent
+A tiny green seedling growing out of a small bed of dark soil, its top bud
+just opening, a field of young GREEN wheat along the bottom edge (no yellow,
+no gold), fresh leaf-green mesh (#CFE8D2, #E4F0D6), forest-green accent
 (#2F6B45), soft morning light, hopeful, growth, spacious and clean.
 ```
 
 ### ٨. ثُرَيّا — Pleiades
 ```
 The Pleiades star cluster glowing on a deep night sky (#080A17), countless tiny
-gold stars (#F5B942), faint constellation lines like an old star chart,
-quiet, cosmic, elegant, vast negative space.
+gold stars (#F5B942), faint constellation lines and a graticule like an old
+star chart, a faint Milky Way band, quiet, cosmic, elegant, vast negative space.
 ```
 
 ### ٩. رَفيف — Quiver
 ```
-Fine translucent line-bundles drifting like a soft breeze across pale air
-(#F2F7FA), three slow faint orbs, teal accent (#0E6D8A), weightless and delicate,
-airy minimal, calm.
+Soft white feathers drifting down and turning slowly through pale air
+(#F2F7FA), fine parallel lines of air currents sliding across the scene,
+teal accent (#0E6D8A), weightless and delicate, airy minimal, calm.
 ```
 
 ### ١٠. سِيق — The Siq
@@ -103,9 +112,11 @@ on a warm-white grid (#FAF6EE), a few hollow drifting outlined forms, deep blue
 
 ### ١٢. مُحيط — The deep
 ```
-The deep ocean floor, god-ray light shafts descending through teal water
-(#0E3A4C to #061D27), a sunken ship silhouette resting on the seabed, a shoal of
-fish drifting in the mid-water, teal glow (#4FD1C5), mysterious, serene, cinematic.
+A great blue whale gliding past a round brass porthole deep under the sea,
+god-ray light shafts descending from the rippling surface through teal water
+(#0E3A4C to #061D27), marine snow drifting, bubbles rising, kelp swaying on
+the seabed beside a sunken wreck, a shoal of small fish in the mid-water,
+teal glow (#4FD1C5), mysterious, serene, cinematic.
 ```
 
 ### ١٣. فَيء — Afternoon shade
@@ -124,16 +135,19 @@ passion and drive, dynamic yet clean.
 
 ### ١٥. مَدى — Range
 ```
-A tall radio transmitter mast at night on a near-black scan-grid (#06090F),
-concentric signal range-rings opening outward from its beacon lamp, electric
-blue (#56CCF2), technical, precise, futuristic, minimal.
+A tall radio transmitter mast at night with a glowing beacon lamp, concentric
+range rings and a radar sweep opening outward from it across a dark country
+(#06090F): three mountain ridges fading into the distance with the warm lights
+of small towns in their valleys, stars and a passing satellite above, radio
+waves across the sky, electric blue (#56CCF2), technical, precise, vast.
 ```
 
 ### ١٦. تسلا — Under voltage
 ```
-A Tesla coil discharging violet lightning arcs against a violet-black void
-(#0B0714), a glowing electric corona at its top, purple bolts (#C084FC),
-high-voltage energy, dramatic, cinematic, dark.
+A Tesla laboratory yard at night in silhouette — two tall Tesla coils, a spark
+gap with a live arc, a lattice tower — violet lightning bolts striking down
+from a violet-black sky (#0B0714), electric coronas glowing on every top,
+ionised dust rising, purple bolts (#C084FC), high voltage, dramatic, cinematic.
 ```
 
 ### ١٧. ساكورا — Blossom
@@ -152,9 +166,12 @@ Islamic architecture, intimate, atmospheric, elegant.
 
 ### ١٩. نيويورك — All lights
 ```
-A New York City night skyline: skyscrapers with hundreds of lit windows, water
-tanks and spires on the rooftops, a busy street below streaked with car lights,
-deep blue-black sky, neon magenta accent (#FF5FA2), cinematic, energetic, alive.
+New York at the cobalt blue hour in the rain: towers rising at both edges
+covered in glowing LED screens and a vertical red neon sign, the Manhattan
+skyline across the middle (Empire State, Chrysler, One World Trade) dense with
+lit windows, the Statue of Liberty in front with her torch lit, wet streets
+reflecting the lights, yellow cabs and steam below, neon magenta accent
+(#FF5FA2), cinematic, energetic, alive.
 ```
 
 ### ٢٠. العالم — The world
@@ -166,17 +183,47 @@ planted on it, deep teal accent (#0D6157), exploration, connected, refined.
 
 ### ٢١. فن — The gallery
 ```
-An art gallery wall with the Mona Lisa hung and lit by a soft museum spotlight,
-her sfumato landscape blurred to fill the room behind her, a slim picture rail,
-deep violet accent (#7B1FA2), sophisticated, cultured, warm and quiet.
+A bright white art gallery room lit by a track of museum spotlights, a wooden
+floor with a single bench, the Mona Lisa in a gilded frame at the centre of
+the wall surrounded by four modern works — a Mondrian grid, a Kandinsky of
+circles, a Rothko colour field, one bold brush stroke — deep violet accent
+(#7B1FA2), sophisticated, cultured, calm.
 ```
 
 ### ٢٢. مَجلِس — The table
 ```
-A modern meeting boardroom table seen from directly above, chairs neatly around
-it, a laptop, notepads and a coffee cup, one empty head seat, a handshake closing
-on the table, cool grey drafting-plan background, deep violet accent (#5B21B6),
-professional, corporate, clean.
+A modern boardroom under a glass atrium dome: radial steel mullions and panes
+of glass overhead with the sun behind them throwing shafts of light down onto
+a walnut meeting table seen from above — chairs around it, a laptop, notepads,
+coffee cups, one empty head seat, a handshake closing on the table — cool grey
+floor tiles, deep violet accent (#5B21B6), professional, bright, corporate.
+```
+
+### ٢٣. إيمان — Light in the heart
+```
+The heavens at night: dark blue-black storm clouds (#0A1219) banked on every
+side, their billowing edges lit gold and orange where they face the light, a
+gap in the clouds where a radiant white-gold light (#FFF6E2) breaks through,
+soft god rays fanning down from it, fine gold dust (#FFCF6A) floating in the
+air, spiritual, awe-inspiring, peaceful, cinematic. No buildings, no people.
+```
+
+### ٢٤. زِئبق — Mercury
+```
+Liquid mercury: one large drop of polished chrome in the middle of a pale steel
+studio (#E9ECF0), smaller droplets pulling away from it on thin necks and
+merging back, every surface a mirror with sharp studio highlights and an
+oil-slick film of iridescent colour (pink, cyan, mint, lilac), a few chrome
+beads floating around it, indigo accent (#3A35B8), futuristic, sleek, clean.
+```
+
+### ٢٥. كاسيت — Cassette
+```
+1980s synthwave night: a huge striped neon sun (#FFE66B to #FF2FA8) sinking
+behind wireframe mountains, a glowing magenta grid floor running to the
+horizon, a violet starry sky (#0D0221 to #7A1A74), and in front a retro
+cassette tape with a sunset-striped label and its reels in the window, hot
+pink (#FF5EDB) and electric cyan (#2DE2E6), outrun, VHS glow, nostalgic, bold.
 ```
 
 ---

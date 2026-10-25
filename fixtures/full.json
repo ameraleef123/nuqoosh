@@ -1,166 +1,199 @@
 {
-  "_comment": "The maximal case: every field in both languages, 5 projects, 2 jobs, phone present. Used only AFTER the no-experience fixture passes.",
-  "handle": "عمر-الرواشدة",
-  "latinHandle": "omar-rawashdeh",
+  "_comment": "The showcase profile: the owner's own CV (Amer Alief), used in the gallery, the previews and the landing page so no invented person appears anywhere public. Every field in both languages, experience and a phone present. Content is taken from the CV only; nothing is invented.",
+  "handle": "عامر-العليف",
+  "latinHandle": "amer-alief",
   "templateId": "hibr",
-  "theme": "dark",
+  "theme": "system",
   "plan": "paid",
-  "accent": "#A99CFF",
   "fields": {
-    "fullName": { "ar": "عمر الرواشدة", "en": "Omar Al-Rawashdeh" },
+    "fullName": { "ar": "عامر العليف", "en": "Amer Alief" },
     "tagline": {
-      "ar": "مطوّر واجهات، بشتغل على منتجات عربية بتحترم المستخدم",
-      "en": "Front-end developer building Arabic products that respect the user"
+      "ar": "مطوّر برمجيات متكامل، أبني واجهات ويب سريعة ومتجاوبة وسهلة الوصول",
+      "en": "Full-Stack Developer building responsive, accessible and performant web interfaces"
     },
     "about": {
-      "ar": "سنة رابعة علم حاسوب. اشتغلت على منتجات حقيقية بتستخدم يوميًا، وبهتم بالأداء وبتجربة القارئ العربي تحديدًا: الاتجاه، الخط، والأرقام.",
-      "en": "Final-year computer science student. I have shipped products people use daily, and I care about performance and about the Arabic reading experience specifically: direction, type, and numerals."
+      "ar": "أبني واجهات ويب متجاوبة وسهلة الوصول وعالية الأداء باستخدام React وNext.js وAngular وVue مع TypeScript، وأستند إلى خبرة في الخوادم بـ ASP.NET Core وNode.js وقواعد بيانات SQL تتيح لي تولّي الميزة من بدايتها إلى نهايتها. عملت على منصّات مؤسسية بالتعاون مع فرق المنتج وضمان الجودة.",
+      "en": "I build responsive, accessible and performant web interfaces with React, Next.js, Angular and Vue in TypeScript, backed by full-stack capability in ASP.NET Core, Node.js and SQL that lets me own a feature end to end. I have worked on enterprise-scale platforms with Product and QA teams."
     },
     "location": { "ar": "إربد، الأردن", "en": "Irbid, Jordan" }
   },
   "sections": {
     "education": {
-      "university": { "ar": "جامعة اليرموك", "en": "Yarmouk University" },
-      "major": { "ar": "علم الحاسوب", "en": "Computer Science" },
-      "gpa": 3.78,
+      "university": { "ar": "جامعة البلقاء التطبيقية", "en": "Al-Balqa' Applied University" },
+      "major": { "ar": "بكالوريوس علم الحاسوب", "en": "Bachelor of Computer Science" },
       "gpaScale": 4,
-      "year": 4,
-      "expectedGraduation": 2026
+      "expectedGraduation": 2022
     },
     "projects": [
       {
         "id": "p1",
-        "title": { "ar": "لوحة تحليلات للمتاجر الصغيرة", "en": "Analytics Dashboard for Small Shops" },
+        "title": { "ar": "Future Station", "en": "Future Station" },
         "description": {
-          "ar": "لوحة بتعرض مبيعات المتجر بالعربي مع أرقام عربية وتواريخ هجرية وميلادية.",
-          "en": "A dashboard showing shop sales in Arabic, with Arabic-Indic numerals and both Hijri and Gregorian dates."
+          "ar": "منصّة مؤسسية سُلّمت في شركة Seagull؛ أسهمت في ميزات الواجهة الأمامية وتكامل الأنظمة.",
+          "en": "Enterprise platform delivered at Seagull Company; contributed to front-end features and system integrations."
         },
-        "kind": "personal",
-        "tools": ["Next.js", "TypeScript", "Postgres"],
-        "url": "https://example.com/dashboard",
-        "year": 2026
+        "kind": "team",
+        "tools": ["Front-End", "ASP.NET Core"]
       },
       {
         "id": "p2",
-        "title": { "ar": "محرّر نصوص عربي للويب", "en": "Arabic Web Text Editor" },
+        "title": { "ar": "KACE", "en": "KACE" },
         "description": {
-          "ar": "محرّر بيتعامل صح مع النص ثنائي الاتجاه، والتشكيل، والاقتباسات.",
-          "en": "An editor that handles bidirectional text, diacritics and quotations correctly."
+          "ar": "منصّة مؤسسية سُلّمت في شركة Seagull لدعم سير العمل والعمليات الإدارية.",
+          "en": "Enterprise platform delivered at Seagull Company supporting business workflows and back-office operations."
         },
-        "kind": "personal",
-        "tools": ["TypeScript", "ProseMirror"],
-        "year": 2025
+        "kind": "team",
+        "tools": ["Front-End", "ASP.NET Core"]
       },
       {
         "id": "p3",
-        "title": { "ar": "نظام إدارة مكتبة الكلية", "en": "Faculty Library System" },
+        "title": { "ar": "نظام لوحات البيانات والرسوم البيانية", "en": "Dashboard Charting System" },
         "description": {
-          "ar": "مشروع تخرّج مصغّر لإدارة الإعارة والحجز.",
-          "en": "A small graduation project managing lending and reservations."
+          "ar": "لوحات قابلة للتخصيص تتحدّث بياناتها لحظيًا مع رسوم بيانية تفاعلية.",
+          "en": "Customizable dashboards with real-time updates and interactive charts."
         },
-        "kind": "course",
-        "courseName": { "ar": "مساق هندسة البرمجيات", "en": "Software Engineering" },
-        "tools": ["Java", "Spring", "MySQL"],
-        "year": 2025
+        "kind": "personal",
+        "tools": ["React", "TypeScript", "ShadCN", "ECharts"]
       },
       {
         "id": "p4",
-        "title": { "ar": "تطبيق مواقيت الحافلات", "en": "Bus Timetable App" },
+        "title": { "ar": "نظام امتثال عدّادات التدفّق", "en": "Flow Meter RFP Compliance System" },
         "description": {
-          "ar": "تطبيق بيعرض مواعيد باصات الجامعة، اشتغلنا عليه أربعة.",
-          "en": "An app showing campus bus times, built by a team of four."
+          "ar": "منصّة امتثال تتضمّن المصادقة والتحقّق برمز لمرّة واحدة وتوثيقًا مطابقًا لكرّاسة الشروط.",
+          "en": "Compliance platform with authentication, OTP verification, and RFP-aligned documentation."
         },
-        "kind": "team",
-        "tools": ["React Native", "Expo"],
-        "year": 2024
+        "kind": "personal",
+        "tools": ["React", "Node.js", "Prisma", "InfluxDB"]
       },
       {
         "id": "p5",
-        "title": { "ar": "أداة قياس أداء الصفحات العربية", "en": "Arabic Page Performance Tool" },
+        "title": { "ar": "نظام تذاكر دعم العملاء", "en": "Client Support Ticketing System" },
         "description": {
-          "ar": "أداة بتقيس وقت تحميل الخطوط العربية وتأثيرها على أول رسم.",
-          "en": "A tool measuring Arabic font load time and its effect on first paint."
+          "ar": "مصادقة وصلاحيات حسب الدور ومسارات عمل كاملة للتذاكر.",
+          "en": "Authentication, role-based access, and ticket workflows."
         },
         "kind": "personal",
-        "tools": ["Node.js", "Playwright"],
-        "year": 2026
-      }
-    ],
-    "volunteering": [
-      {
-        "id": "v1",
-        "role": { "ar": "منسّق تدريب", "en": "Training Coordinator" },
-        "organization": { "ar": "نادي الحاسوب — جامعة اليرموك", "en": "Computer Club, Yarmouk University" },
-        "impact": {
-          "ar": "نظّمت ١٢ ورشة وحضرها أكثر من ٢٠٠ طالب خلال سنة.",
-          "en": "Ran 12 workshops attended by over 200 students in one year."
-        },
-        "from": "2024-09",
-        "to": "2025-06"
+        "tools": ["Angular", ".NET Core", "SQL Server"]
       },
       {
-        "id": "v2",
-        "role": { "ar": "متطوّع تعليم", "en": "Teaching Volunteer" },
-        "organization": { "ar": "مبادرة صيف البرمجة", "en": "Summer Code Initiative" },
-        "impact": {
-          "ar": "درّست أساسيات الويب لطلاب مدارس في إربد.",
-          "en": "Taught web basics to school students in Irbid."
+        "id": "p6",
+        "title": { "ar": "منصّة ETreeks للمواعيد", "en": "ETreeks Scheduling Platform" },
+        "description": {
+          "ar": "منصّة جدولة تدير الحجوزات والجلسات.",
+          "en": "Scheduling platform with booking and session management."
         },
-        "from": "2024-06",
-        "to": "2024-08"
+        "kind": "personal",
+        "tools": ["ASP.NET MVC", "RESTful API"]
+      },
+      {
+        "id": "p7",
+        "title": { "ar": "مدوّنة الوصفات", "en": "Recipe Blog" },
+        "description": {
+          "ar": "أداة لاكتشاف الوصفات بحسب المكوّنات مع البحث والتصفية.",
+          "en": "Ingredient-based recipe discovery tool with search and filtering."
+        },
+        "kind": "personal",
+        "tools": ["Angular", ".NET Core", "SQL Server"]
       }
     ],
+    "volunteering": [],
     "activities": [
       {
         "id": "a1",
-        "title": { "ar": "مسابقة البرمجة الجماعية ACM", "en": "ACM Collegiate Programming Contest" },
-        "detail": { "ar": "المركز الرابع على مستوى الجامعات الأردنية.", "en": "Fourth place among Jordanian universities." }
-      },
-      {
-        "id": "a2",
-        "title": { "ar": "هاكاثون عمّان", "en": "Amman Hackathon" },
-        "detail": { "ar": "بنينا نموذجًا لتطبيق نقل جماعي خلال ٤٨ ساعة.", "en": "Built a shared-transport prototype in 48 hours." }
+        "title": { "ar": "عارض في معرض GITEX GLOBAL 2025 — دبي", "en": "Exhibitor, GITEX GLOBAL 2025 — Dubai" },
+        "detail": {
+          "ar": "مع تحالف الإمارات: عرض الحلول التقنية على الزوّار الدوليين ودعم التواصل مع العملاء.",
+          "en": "With Tahaluf Al Emarat: showcased technical solutions to international visitors and supported client engagement."
+        }
       }
     ],
     "experience": [
       {
         "id": "e1",
-        "role": { "ar": "مطوّر واجهات — تدريب", "en": "Front-end Developer, Internship" },
-        "employer": { "ar": "شركة مدار للتقنية", "en": "Madar Tech" },
+        "role": { "ar": "مطوّر برمجيات", "en": "Software Developer" },
+        "employer": { "ar": "شركة Seagull — عمّان", "en": "Seagull Company — Amman" },
         "summary": {
-          "ar": "اشتغلت على واجهة منتج بيستخدمه ٣٠٠٠ مستخدم شهريًا، وحسّنت وقت التحميل ٤٠٪.",
-          "en": "Worked on a product interface used by 3,000 monthly users and cut load time by 40%."
+          "ar": "أبني واجهات أنظمة مؤسسية ومنصّات داخلية، وأحوّل تصاميم الواجهات إلى مكوّنات متجاوبة قابلة لإعادة الاستخدام، وأربطها بخدمات ASP.NET Core وواجهات REST.",
+          "en": "Build front-end interfaces for enterprise systems and internal platforms, turn UI/UX designs into responsive reusable components, and integrate them with ASP.NET Core services and REST APIs."
         },
-        "from": "2025-06",
-        "to": "2025-09"
+        "from": "Dec 2025",
+        "to": "present"
       },
       {
         "id": "e2",
-        "role": { "ar": "مطوّر ويب — عمل حر", "en": "Web Developer, Freelance" },
-        "employer": { "ar": "عملاء متفرّقون", "en": "Various clients" },
+        "role": { "ar": "مطوّر برمجيات متكامل", "en": "Software Developer (Full-Stack)" },
+        "employer": { "ar": "Neuss لتطوير البرمجيات — عمّان", "en": "Neuss for Software Development — Amman" },
         "summary": {
-          "ar": "بنيت مواقع لأربعة أعمال صغيرة، كلها بالعربي وبتشتغل على الموبايل أولًا.",
-          "en": "Built sites for four small businesses, all Arabic-first and mobile-first."
+          "ar": "صمّمت ونفّذت واجهة نظام تذاكر دعم العملاء بـ React وNext.js، وطوّرت مكتبات مكوّنات ولوحات بيانات لحظية، وقدّمت عروض المنتج لأصحاب المصلحة.",
+          "en": "Designed and built the front-end of a Client Support Ticketing System in React and Next.js, developed reusable component libraries and real-time dashboards, and delivered product demos to stakeholders."
         },
-        "from": "2024-01",
-        "to": "2025-05"
+        "from": "Nov 2024",
+        "to": "Dec 2025"
+      },
+      {
+        "id": "e3",
+        "role": { "ar": "متدرّب — اختبار البرمجيات والواجهات الأمامية", "en": "Trainee — Software Testing & Front-End" },
+        "employer": { "ar": "تحالف الإمارات — عن بُعد", "en": "Tahaluf Al Emarat — Remote" },
+        "summary": {
+          "ar": "ساعدت في تطوير الواجهات والاختبار اليدوي لوحدات الويب، وشاركت في جلسات تصحيح الأخطاء مع العملاء ومراجعات الشيفرة.",
+          "en": "Assisted in front-end development and manual testing across web modules; joined client-facing debugging sessions and code reviews."
+        },
+        "from": "Jan 2024",
+        "to": "Aug 2024"
+      },
+      {
+        "id": "e4",
+        "role": { "ar": "متدرّب — مطوّر واجهات أمامية", "en": "Trainee — Front-End Developer" },
+        "employer": { "ar": "شركة T2.sa — عن بُعد", "en": "T2.sa Company — Remote" },
+        "summary": {
+          "ar": "بنيت ميزات واجهة نظام التذاكر من الإنشاء والإسناد إلى تتبّع الحالة، ودعمت عروض العملاء.",
+          "en": "Built ticketing UI features covering creation, assignment and status tracking, and supported client demos."
+        },
+        "from": "Jun 2023",
+        "to": "Oct 2023"
+      },
+      {
+        "id": "e5",
+        "role": { "ar": "مندوب مبيعات", "en": "Sales Representative" },
+        "employer": { "ar": "مدى (إحدى شركات زين)", "en": "Mada (Zain Subsidiary)" },
+        "summary": {
+          "ar": "روّجت لخدمات الدفع المسبق والبيانات لعملاء زين وتجاوزت أهداف المبيعات.",
+          "en": "Promoted prepaid and data services for Zain customers, exceeding sales targets."
+        },
+        "from": "2018",
+        "to": "2020"
+      },
+      {
+        "id": "e6",
+        "role": { "ar": "مندوب مبيعات", "en": "Sales Representative" },
+        "employer": { "ar": "نستله", "en": "Nestlé" },
+        "summary": {
+          "ar": "روّجت لمنتجات استهلاكية في نقاط بيع متعدّدة، وبنيت مهارات تواصل قوية مع العملاء.",
+          "en": "Promoted FMCG products across multiple retail locations and built strong client-communication skills."
+        },
+        "from": "2016",
+        "to": "2018"
       }
     ],
     "skills": [
-      { "id": "s1", "name": { "ar": "تايبسكربت", "en": "TypeScript" }, "group": "technical" },
-      { "id": "s2", "name": { "ar": "React و Next.js", "en": "React & Next.js" }, "group": "technical" },
-      { "id": "s3", "name": { "ar": "تحسين الأداء", "en": "Performance optimisation" }, "group": "technical" },
-      { "id": "s4", "name": { "ar": "قواعد البيانات", "en": "Databases" }, "group": "technical" },
-      { "id": "s5", "name": { "ar": "العربية — لغة أم", "en": "Arabic — native" }, "group": "language" },
-      { "id": "s6", "name": { "ar": "الإنجليزية — ممتاز", "en": "English — fluent" }, "group": "language" },
-      { "id": "s7", "name": { "ar": "قيادة فريق", "en": "Team leadership" }, "group": "soft" }
+      { "id": "s1", "name": { "ar": "React و Next.js", "en": "React & Next.js" }, "group": "technical" },
+      { "id": "s2", "name": { "ar": "Angular و Vue.js", "en": "Angular & Vue.js" }, "group": "technical" },
+      { "id": "s3", "name": { "ar": "TypeScript", "en": "TypeScript" }, "group": "technical" },
+      { "id": "s4", "name": { "ar": "Tailwind CSS و ShadCN", "en": "Tailwind CSS & ShadCN" }, "group": "technical" },
+      { "id": "s5", "name": { "ar": "C# و ASP.NET Core", "en": "C# & ASP.NET Core" }, "group": "technical" },
+      { "id": "s6", "name": { "ar": "Node.js وواجهات REST", "en": "Node.js & REST APIs" }, "group": "technical" },
+      { "id": "s7", "name": { "ar": "SQL Server و Oracle SQL", "en": "SQL Server & Oracle SQL" }, "group": "technical" },
+      { "id": "s8", "name": { "ar": "إمكانية الوصول (WCAG)", "en": "Accessibility (WCAG)" }, "group": "technical" },
+      { "id": "s9", "name": { "ar": "العربية — اللغة الأم", "en": "Arabic — Native" }, "group": "language" },
+      { "id": "s10", "name": { "ar": "الإنجليزية — مستوى مهني", "en": "English — Professional" }, "group": "language" },
+      { "id": "s11", "name": { "ar": "التواصل وعرض الحلول", "en": "Communication & client demos" }, "group": "soft" },
+      { "id": "s12", "name": { "ar": "حلّ المشكلات وتحليل الأنظمة", "en": "Problem solving & system analysis" }, "group": "soft" }
     ],
     "links": [
-      { "id": "l1", "kind": "email", "value": "omar.rawashdeh@example.com" },
-      { "id": "l2", "kind": "phone", "value": "+962790000000" },
-      { "id": "l3", "kind": "linkedin", "value": "https://linkedin.com/in/omar-rawashdeh" },
-      { "id": "l4", "kind": "github", "value": "https://github.com/omar-rw" },
-      { "id": "l5", "kind": "website", "value": "https://omar.example.com" }
+      { "id": "l1", "kind": "email", "value": "ameralief@gmail.com" },
+      { "id": "l2", "kind": "phone", "value": "+962799418135" },
+      { "id": "l3", "kind": "linkedin", "value": "https://linkedin.com/in/amer-alief-09a35122a" },
+      { "id": "l4", "kind": "github", "value": "https://github.com/ameraleef123" }
     ]
   }
 }

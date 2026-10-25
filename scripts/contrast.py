@@ -1,5 +1,5 @@
 """WCAG 2.x contrast for text on glass panels composited over a background colour.
-Usage: python scripts/contrast.py  (prints the Nuqush token matrix)"""
+Usage: python scripts/contrast.py  (prints the Nuqoosh token matrix)"""
 def hex2rgb(h):
     h=h.lstrip('#'); return tuple(int(h[i:i+2],16) for i in (0,2,4))
 def lum(rgb):
@@ -878,3 +878,75 @@ for label, (fg, mu, ac), glass, ground in B7:
     f = 'PASS' if worst >= 4.5 else '*** FAIL ***'
     acc = f"accent {c:5.2f}" if c else 'accent    - '
     print(f"  {label:<42} {rgb2hex(surf)}  ink {a:5.2f}  muted {b:5.2f}  {acc}  {f}")
+
+
+# -- iman: the heavens (2026-10-04) --------------------------------------------
+# Cards over the brightest things in the sky: the sun's core, its glow, a
+# cloud rim at full specular gold, the cloud body, the plain sky. The hero
+# card sits over the sun on wide screens, so the core is the real worst case.
+print()
+print("== iman: text in the heavens ==")
+IMAN = {
+  'light': dict(glass=((255,255,255),0.76), fg='#18202a', muted='#46505e', accent='#9a4f10',
+                surfaces=[('the sky', '#dfe6ec'), ('the sun core', '#ffffff'), ('the glow', '#ffd9a0'), ('cloud shadow', '#a9b8c8')]),
+  'dark ': dict(glass=((12,20,28),0.78), fg='#f1f4f7', muted='#b7c2cd', accent='#ffcf9e',
+                surfaces=[('the sky', '#0e1b25'), ('the sun core', '#fff6e2'), ('the glow', '#ffb45c'), ('a gold cloud rim', '#ffa257'), ('cloud body', '#0e1a26')]),
+}
+for theme, v in IMAN.items():
+    tint, ga = v['glass']
+    for label, col in v['surfaces']:
+        surf = composite(tint, ga, hex2rgb(col))
+        a_ = contrast(hex2rgb(v['fg']), surf); b_ = contrast(hex2rgb(v['muted']), surf); c_ = contrast(hex2rgb(v['accent']), surf)
+        w = min(a_, b_, c_)
+        print(f"  {theme} glass over {label:<20} {rgb2hex(surf)}  ink {a_:5.2f}  muted {b_:5.2f}  accent {c_:5.2f}  {'PASS' if w >= 4.5 else '*** FAIL ***'}")
+print()
+for theme, on, acc in (('light', '#ffffff', '#9a4f10'), ('dark ', '#0a1219', '#ffcf9e')):
+    r_ = contrast(hex2rgb(on), hex2rgb(acc))
+    print(f"  {theme} {on} on the accent {acc}  {r_:5.2f}  {'PASS' if r_ >= 4.5 else '*** FAIL ***'}")
+
+# -- zibaq + cassette (templates 24, 25) --------------------------------------
+# Cards over the brightest and darkest things in each backdrop. زِئبق: a drop's
+# dark band and its light band (at drop opacity) under glass and under the
+# chrome card fill; the steel name gradient's lighter stop on glass.
+# كاسيت: glass over the sun (both ends of its gradient), the sky at the
+# horizon and the grid floor; the cassette label ink on the label.
+def rows(title, theme, page, glass, fg, muted, accent, surfaces, card_fill=None):
+    tint, ga = glass
+    for label, col in surfaces:
+        for kind, (t_, a_) in (('glass', (tint, ga)),) + ((('card', card_fill),) if card_fill else ()):
+            surf = composite(t_, a_, col)
+            r1 = contrast(hex2rgb(fg), surf); r2 = contrast(hex2rgb(muted), surf); r3 = contrast(hex2rgb(accent), surf)
+            w = min(r1, r2, r3)
+            print(f"  {theme} {kind:<5} over {label:<24} {rgb2hex(surf)}  ink {r1:5.2f}  muted {r2:5.2f}  accent {r3:5.2f}  {'PASS' if w >= 4.5 else '*** FAIL ***'}")
+
+print()
+print("== zibaq: text on chrome ==")
+def over(h, a, page): return composite(hex2rgb(h), a, hex2rgb(page))
+L = '#e9ecf0'; D = '#0c0e12'
+rows('zibaq', 'light', L, ((255,255,255),0.80), '#12151a', '#434b57', '#3a35b8',
+     [('the page', hex2rgb(L)), ('a drop, dark band', over('#2a2f37', 0.95, L)), ('a drop, mid band', over('#5b6370', 0.95, L))],
+     card_fill=((255,255,255),0.86))
+rows('zibaq', 'dark ', D, ((20,23,29),0.78), '#f2f4f7', '#aab2be', '#e2b8ff',
+     [('the page', hex2rgb(D)), ('a drop, light band', over('#f4f6fa', 0.6, D)), ('a drop, highlight', over('#ffffff', 0.6, D))],
+     card_fill=((18,21,27),0.88))
+for theme, ink2, tint, ga, page in (('light', '#4b5563', (255,255,255), 0.80, over('#2a2f37', 0.95, L)),
+                                     ('dark ', '#b7bfcb', (20,23,29), 0.78, over('#f4f6fa', 0.6, D))):
+    surf = composite(tint, ga, page); r_ = contrast(hex2rgb(ink2), surf)
+    print(f"  {theme} steel name, lighter stop {ink2} on glass {rgb2hex(surf)}  {r_:5.2f}  {'PASS' if r_ >= 4.5 else '*** FAIL ***'}")
+for theme, on, acc in (('light', '#ffffff', '#3a35b8'), ('dark ', '#0c0e12', '#e2b8ff')):
+    r_ = contrast(hex2rgb(on), hex2rgb(acc)); print(f"  {theme} {on} on the accent {acc}  {r_:5.2f}  {'PASS' if r_ >= 4.5 else '*** FAIL ***'}")
+
+print()
+print("== cassette: text on the horizon ==")
+L = '#fff0f6'; D = '#0d0221'
+rows('cassette', 'light', L, ((255,255,255),0.80), '#2a0b3d', '#5c3b70', '#b0127c',
+     [('the sun, top', hex2rgb('#fff3a3')), ('the sun, foot', hex2rgb('#ff6fb5')), ('sky at the horizon', hex2rgb('#ffb3a7')), ('the grid floor', hex2rgb('#f6d6ff'))],
+     card_fill=((255,255,255),0.88))
+rows('cassette', 'dark ', D, ((22,8,46),0.86), '#fdf2ff', '#cdb9e8', '#ff5edb',
+     [('the sun, top', hex2rgb('#ffe66b')), ('the sun, middle', hex2rgb('#ff7a59')), ('the sun, foot', hex2rgb('#ff2fa8')), ('sky at the horizon', hex2rgb('#7a1a74'))],
+     card_fill=((22,8,46),0.90))
+for theme, ink, lab in (('light', '#2a0b3d', ('#ffd36b', '#ff8f6b')), ('dark ', '#0d0221', ('#ffd36b', '#ff8f6b'))):
+    for l_ in lab:
+        r_ = contrast(hex2rgb(ink), hex2rgb(l_)); print(f"  {theme} label ink {ink} on {l_}  {r_:5.2f}  {'PASS' if r_ >= 4.5 else '*** FAIL ***'}")
+for theme, on, acc in (('light', '#ffffff', '#b0127c'), ('dark ', '#0d0221', '#ff5edb')):
+    r_ = contrast(hex2rgb(on), hex2rgb(acc)); print(f"  {theme} {on} on the accent {acc}  {r_:5.2f}  {'PASS' if r_ >= 4.5 else '*** FAIL ***'}")

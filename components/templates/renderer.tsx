@@ -1,18 +1,18 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { cloneElement, useCallback, useEffect, useRef, useState } from 'react'
 import {
-  ArrowUpRight,
-  AtSign,
-  Github,
-  Globe,
-  Instagram,
-  Linkedin,
   MapPin,
-  Phone,
-  Twitter,
+  Briefcase,
+  FolderKanban,
+  GraduationCap,
+  HeartHandshake,
+  Mail,
+  Sparkles,
+  Trophy,
 } from 'lucide-react'
-import type { Profile, LinkKind } from '@/lib/schema'
+import { LangToggle, ThemeToggle } from '@/components/toggles'
+import type { Profile } from '@/lib/schema'
 import { SECTION_ORDERS, visibleSections, type SectionKey } from '@/lib/profile'
 import { formatGpa, formatNumber, formatRange, resolveField, t, type Lang } from '@/lib/i18n'
 import type { Template } from '@/lib/templates'
@@ -39,10 +39,15 @@ import { FrostCorner, Icicles, Snowfall } from './frost'
 import { BlueWhale } from './whale'
 import { GalleryRoom } from './gallery'
 import { Atrium } from './atrium'
+import { SoulSky, RadiantHeart } from './soul'
+import { MercuryStudio, LiquidDrop } from './mercury'
+import { SynthHorizon, Cassette } from './cassette'
 import { LabYard } from './lab'
 import { ArtMarks, ArtMarkAt } from './arts'
 import { MeetingTable } from './boardroom'
 import { PaperOrnament } from './paper-ornament'
+import { ExperienceTimeline } from './experience'
+import { ContactBody, EducationBody, ProjectBody, ProjectsFilter, SkillsBody } from './sections'
 
 /* ═══════════════════════════════════════════════════════════════════════════
    ONE renderer for every template. Templates are data plus component variants,
@@ -85,7 +90,7 @@ function Txt({
    (design-system/nuqush/pages/public.md).
    ────────────────────────────────────────────────────────────────────────── */
 
-function RevealObserver({ scope }: { scope: React.RefObject<HTMLElement | null> }) {
+export function RevealObserver({ scope }: { scope: React.RefObject<HTMLElement | null> }) {
   useEffect(() => {
     const root = scope.current
     if (!root) return
@@ -135,40 +140,57 @@ export function useTilt(scope: React.RefObject<HTMLElement | null>) {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
     let frame = 0
-    let active: HTMLElement | null = null
+    // The hovered [data-tilt] AND its [data-tilt] ancestors: a magnetic button
+    // inside a spotlight card keeps the card's spotlight alive.
+    let active: HTMLElement[] = []
     let pointer = { x: 0, y: 0 }
 
-    const clear = (el: HTMLElement | null) => {
-      if (!el) return
+    const clear = (el: HTMLElement) => {
       el.style.removeProperty('--tx')
       el.style.removeProperty('--ty')
+      el.style.removeProperty('--px')
+      el.style.removeProperty('--py')
+    }
+
+    const chainOf = (el: HTMLElement | null) => {
+      const out: HTMLElement[] = []
+      while (el) {
+        out.push(el)
+        el = el.parentElement?.closest<HTMLElement>('[data-tilt]') ?? null
+      }
+      return out
     }
 
     const apply = () => {
       frame = 0
-      if (!active) return
-      const r = active.getBoundingClientRect()
-      if (!r.width || !r.height) return
-      const tx = Math.max(-1, Math.min(1, ((pointer.x - r.left) / r.width) * 2 - 1))
-      const ty = Math.max(-1, Math.min(1, ((pointer.y - r.top) / r.height) * 2 - 1))
-      active.style.setProperty('--tx', tx.toFixed(3))
-      active.style.setProperty('--ty', ty.toFixed(3))
+      for (const el of active) {
+        const r = el.getBoundingClientRect()
+        if (!r.width || !r.height) continue
+        const tx = Math.max(-1, Math.min(1, ((pointer.x - r.left) / r.width) * 2 - 1))
+        const ty = Math.max(-1, Math.min(1, ((pointer.y - r.top) / r.height) * 2 - 1))
+        el.style.setProperty('--tx', tx.toFixed(3))
+        el.style.setProperty('--ty', ty.toFixed(3))
+        // Pixels inside the element, for the spotlight and the glare.
+        el.style.setProperty('--px', `${(pointer.x - r.left).toFixed(1)}px`)
+        el.style.setProperty('--py', `${(pointer.y - r.top).toFixed(1)}px`)
+      }
     }
 
     const onMove = (e: PointerEvent) => {
       const target = e.target instanceof Element ? e.target.closest<HTMLElement>('[data-tilt]') : null
-      if (target !== active) {
-        clear(active)
-        active = target
+      if (target !== active[0]) {
+        const next = chainOf(target)
+        for (const el of active) if (!next.includes(el)) clear(el)
+        active = next
       }
-      if (!active) return
+      if (!active.length) return
       pointer = { x: e.clientX, y: e.clientY }
       if (!frame) frame = requestAnimationFrame(apply)
     }
 
     const onLeave = () => {
-      clear(active)
-      active = null
+      active.forEach(clear)
+      active = []
     }
 
     root.addEventListener('pointermove', onMove, { passive: true })
@@ -177,10 +199,52 @@ export function useTilt(scope: React.RefObject<HTMLElement | null>) {
       root.removeEventListener('pointermove', onMove)
       root.removeEventListener('pointerleave', onLeave)
       if (frame) cancelAnimationFrame(frame)
-      clear(active)
+      active.forEach(clear)
     }
   }, [scope])
 }
+
+/* ── Bento masonry ─────────────────────────────────────────────────────────
+   A grid stretches every tile to the tallest in its row, so a short section
+   beside Projects became a tall empty card (owner, 2026-10-04). Each tile
+   keeps its own height instead: the grid runs on 8px rows and each tile
+   spans as many as its content needs, so short tiles stack under each other
+   beside a tall one. offsetHeight ignores the reveal's transforms. Without
+   JS the class is never added and the plain grid stands.
+   ────────────────────────────────────────────────────────────────────────── */
+function useMasonry(ref: React.RefObject<HTMLElement | null>, on: boolean) {
+  useEffect(() => {
+    const grid = ref.current
+    if (!on || !grid) return
+    const ROW = 8
+    let raf = 0
+    const layout = () => {
+      raf = 0
+      const gap = parseFloat(getComputedStyle(grid).columnGap) || 24
+      grid.style.setProperty('--masonry-gap', `${gap}px`)
+      for (const el of Array.from(grid.children) as HTMLElement[]) {
+        const h = el.offsetHeight
+        el.style.gridRowEnd = `span ${Math.max(1, Math.ceil((h + gap) / ROW))}`
+      }
+    }
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(layout)
+    }
+    grid.classList.add('is-masonry')
+    layout()
+    const ro = new ResizeObserver(schedule)
+    ro.observe(grid)
+    Array.from(grid.children).forEach((c) => ro.observe(c))
+    document.fonts?.ready.then(schedule).catch(() => {})
+    return () => {
+      ro.disconnect()
+      if (raf) cancelAnimationFrame(raf)
+      grid.classList.remove('is-masonry')
+      Array.from(grid.children).forEach((c) => ((c as HTMLElement).style.gridRowEnd = ''))
+    }
+  }, [ref, on])
+}
+
 
 /* ── Background systems ────────────────────────────────────────────────────
    Three orbs, transform-only drift, paused when the tab is hidden (the
@@ -254,6 +318,14 @@ function Background({ template }: { template: Template }) {
       {/* مَجلِس: the glass atrium overhead, sun through the panes
           (components/templates/atrium.tsx). */}
       {template.background === 'boardroom' ? <Atrium /> : null}
+      {/* إيمان: veils of light, a rising column, motes rising like prayer,
+          stars at night (components/templates/soul.tsx). */}
+      {template.background === 'soul' ? <SoulSky /> : null}
+      {/* زِئبق: a studio of chrome droplets (components/templates/mercury.tsx). */}
+      {template.background === 'mercury' ? <MercuryStudio /> : null}
+      {/* كاسيت: the outrun horizon — sun, mountains, running grid
+          (components/templates/cassette.tsx). */}
+      {template.background === 'synth' ? <SynthHorizon /> : null}
 
       {orb(1, {
         inlineSize: '52vmax',
@@ -305,40 +377,6 @@ function DateRange({ from, to, lang }: { from?: string; to?: string; lang: Lang 
   )
 }
 
-const SKILL_GROUPS = ['technical', 'language', 'soft'] as const
-
-/**
- * Skills as pills. When a CV sorted them into groups (technical / languages /
- * soft) the groups are kept, each under a small label; a single group has no
- * label at all.
- */
-function SkillGroups({ skills, lang }: { skills: Profile['sections']['skills']; lang: Lang }) {
-  const groups = SKILL_GROUPS.map((g) => ({ g, items: skills.filter((sk) => sk.group === g) })).filter(
-    (x) => x.items.length
-  )
-  const labelled = groups.length > 1
-  return (
-    <div className="space-y-4">
-      {groups.map(({ g, items }) => (
-        <div key={g}>
-          {labelled ? (
-            <p className="text-[var(--nq-muted-foreground)] mb-2 text-xs font-semibold tracking-wide">
-              {t(g, lang)}
-            </p>
-          ) : null}
-          <ul className="flex flex-wrap gap-2">
-            {items.map((sk) => (
-              <li key={sk.id}>
-                <Pill>{resolveField(sk.name, lang)?.text}</Pill>
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  )
-}
-
 function Pill({ children }: { children: React.ReactNode }) {
   // `data-pill` is the hook a template uses to restyle these without the
   // renderer knowing which template is asking — ورقة squares them off into
@@ -353,21 +391,6 @@ function Pill({ children }: { children: React.ReactNode }) {
   )
 }
 
-function Badge({ children, tone = 'highlight' }: { children: React.ReactNode; tone?: 'highlight' | 'quiet' }) {
-  return (
-    <span
-      data-badge
-      className="inline-flex shrink-0 items-center rounded-full px-2.5 py-0.5 text-xs font-semibold"
-      style={
-        tone === 'highlight'
-          ? { background: 'var(--nq-highlight)', color: 'var(--nq-on-highlight)' }
-          : { border: '1px solid var(--nq-border-strong)', color: 'var(--nq-muted-foreground)' }
-      }
-    >
-      {children}
-    </span>
-  )
-}
 
 function SectionShell({
   title,
@@ -377,7 +400,13 @@ function SectionShell({
   art,
   artSide = 'start',
   stacked = false,
+  wide = false,
+  id,
 }: {
+  id?: string
+  /** Heading above, content at full width: for sections that lay out their
+   *  own columns (the experience timeline and its 3D stage). */
+  wide?: boolean
   title: string
   glass: string
   children: React.ReactNode
@@ -394,12 +423,14 @@ function SectionShell({
   // column inside one leaves the content about 250px wide: «الجامعة الأردنية»
   // broke over two lines and the skill pills stacked one per row. In a tile
   // the heading goes on top, with the art tucked into the space beside it.
-  if (stacked) {
+  if (stacked || wide) {
     return (
-      <section data-reveal className={span > 1 ? `span-${span}` : undefined}>
+      <section id={id} data-reveal className={cn('scroll-mt-24', span > 1 && `span-${span}`)}>
         <div className={cn(GLASS[glass as Template['glass']], 'tilt h-full p-6 md:p-8')} data-tilt>
           <div className="mb-5 flex items-start justify-between gap-4">
-            <h2 className="heading-rule text-2xl">{title}</h2>
+            {/* min-w-0: a long heading in a narrow bento tile pushed the art
+                past the card edge instead of wrapping. */}
+            <h2 className="heading-rule min-w-0 text-2xl [overflow-wrap:anywhere]">{title}</h2>
             {art ? <div className="w-16 shrink-0 md:w-20">{art}</div> : null}
           </div>
           {children}
@@ -412,7 +443,7 @@ function SectionShell({
   // Sharing a node would mean two rules writing `transform`, and the reveal's
   // `transform: none` end state would cancel the tilt.
   return (
-    <section data-reveal className={span > 1 ? `span-${span}` : undefined}>
+    <section id={id} data-reveal className={cn('scroll-mt-24', span > 1 && `span-${span}`)}>
       <div className={cn(GLASS[glass as Template['glass']], 'tilt h-full p-6 md:p-8')} data-tilt>
         {/* At full width a stacked heading leaves short sections — education,
             skills, contact — hugging one edge with a field of empty space
@@ -422,8 +453,8 @@ function SectionShell({
           className={cn(
             'section-grid grid gap-5 lg:gap-10',
             artSide === 'end' && art
-              ? 'lg:grid-cols-[minmax(8rem,14%)_1fr_auto] lg:items-center'
-              : 'lg:grid-cols-[minmax(9rem,16%)_1fr]'
+              ? 'lg:grid-cols-[minmax(min-content,14%)_1fr_auto] lg:items-center'
+              : 'lg:grid-cols-[minmax(min-content,16%)_1fr]'
           )}
           // A stable hook so a template can retune the heading column without
           // the renderer knowing which one is asking.
@@ -445,6 +476,10 @@ const PROJECTS_ART = '/lottie/projects.lottie'
 const EDUCATION_ART = '/lottie/education.lottie'
 const SKILLS_ART = '/lottie/skills.lottie'
 const CONTACT_ART = '/lottie/contact.lottie'
+// Added 2026-10-01 at the owner's request, picked from a frame-by-frame sheet:
+// both stay whole for their whole loop (no assembling from nothing), and
+// share the indigo + gold of the education cap.
+const ACTIVITIES_ART = '/lottie/activities.json' // LottieFiles 92248, a medal swinging on its ribbon, 45 KB
 
 /* ── Avatar ────────────────────────────────────────────────────────────────
    Most students will not upload a photo, so the fallback is the design, not an
@@ -640,10 +675,18 @@ function Hero({ profile, template, lang }: RenderProps) {
     // writing stands in the sky at the start side; the portrait rises on the
     // horizon at the end side where the sun is (dawn-horizon.tsx).
     const art = template.media?.hero
+    const pine = template.media?.heroGround
     return (
       <header className={cn(glass, 'tilt cover-hero')} data-tilt>
         <DawnHorizon />
         {art ? <LottieMark src={art} className="cover-art" /> : null}
+        {/* The treeline: one pine, seven times, at different sizes and
+            speeds, some mirrored, so the wind does not move them as one. */}
+        {pine
+          ? [1, 2, 3, 4, 5, 6, 7].map((n) => (
+              <LottieMark key={n} src={pine} className="cover-tree" data-side={n % 3 === 1 ? 'end' : undefined} speed={0.45 + (n % 4) * 0.12} />
+            ))
+          : null}
         <div className="cover-body">
           <div data-hero-item>{headline}</div>
           <div data-hero-item>{tagline}</div>
@@ -1261,6 +1304,82 @@ function Hero({ profile, template, lang }: RenderProps) {
     )
   }
 
+  if (template.hero === 'droplet') {
+    // زِئبق: a living drop of mercury, the portrait at its centre.
+    return (
+      <header className={cn(glass, 'tilt merc-hero')} data-tilt>
+        <div className="merc-stage">
+          <span className="merc-shadow" aria-hidden="true" />
+          <LiquidDrop />
+          <div className="merc-portrait">
+            <Avatar profile={profile} lang={lang} />
+          </div>
+        </div>
+        <div className="merc-text">
+          <div data-hero-item>{headline}</div>
+          <div data-hero-item>{tagline}</div>
+          {pills}
+          <div data-hero-item>{about}</div>
+        </div>
+      </header>
+    )
+  }
+
+  if (template.hero === 'tape') {
+    // كاسيت: a cassette with the name on its label, reels turning, an
+    // equaliser beneath, and the portrait stuck on like a sticker.
+    return (
+      <header className={cn(glass, 'tilt tape-hero')} data-tilt>
+        <div className="tape-stage">
+          <div className="tape-case">
+            <Cassette label={name?.text ?? ''} side={lang === 'ar' ? 'SIDE A · 90' : 'SIDE A · 90'} />
+          </div>
+          <div className="tape-sticker">
+            <Avatar profile={profile} lang={lang} />
+          </div>
+          <div className="tape-eq" aria-hidden="true">
+            {Array.from({ length: 16 }, (_, n) => (
+              <span key={n} />
+            ))}
+          </div>
+        </div>
+        <div className="tape-text">
+          <div data-hero-item>{headline}</div>
+          <div data-hero-item>{tagline}</div>
+          {pills}
+          <div data-hero-item>{about}</div>
+        </div>
+      </header>
+    )
+  }
+
+  if (template.hero === 'heart') {
+    // إيمان: a heart of light that beats, rings leaving it on each beat, rays
+    // turning, motes rising into it — and the portrait at its centre.
+    return (
+      <header className={cn(glass, 'tilt heart-hero')} data-tilt>
+        <div className="heart-stage">
+          <RadiantHeart />
+          <span className="heart-ring" data-ring="1" aria-hidden="true" />
+          <span className="heart-ring" data-ring="2" aria-hidden="true" />
+          <span className="heart-ring" data-ring="3" aria-hidden="true" />
+          {[1, 2, 3, 4, 5, 6].map((n) => (
+            <span key={n} className="heart-mote" aria-hidden="true" />
+          ))}
+          <div className="heart-portrait">
+            <Avatar profile={profile} lang={lang} />
+          </div>
+        </div>
+        <div className="heart-body">
+          <div data-hero-item>{headline}</div>
+          <div data-hero-item>{tagline}</div>
+          {pills}
+          <div data-hero-item>{about}</div>
+        </div>
+      </header>
+    )
+  }
+
   if (template.hero === 'stacked') {
     // Two columns that read as one sentence: who they are on the start side,
     // what they are about on the end side, with the hero mark between them so
@@ -1344,56 +1463,24 @@ function ProjectItem({
   /** Position in the list, for the numbered ledger margin. */
   index: number
 }) {
-  const kindLabel =
-    project.kind === 'course'
-      ? t('courseProject', lang)
-      : project.kind === 'team'
-        ? t('teamProject', lang)
-        : t('personalProject', lang)
-
-  const head = (
-    <div className="flex flex-wrap items-center gap-2">
-      <Txt value={project.title} lang={lang} as="h3" className="text-lg font-bold" />
-      <Badge tone={project.kind === 'course' ? 'highlight' : 'quiet'}>{kindLabel}</Badge>
-    </div>
-  )
-
-  const meta = (
-    <div className="text-[var(--nq-muted-foreground)] mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-      {project.courseName ? <Txt value={project.courseName} lang={lang} /> : null}
-      {project.year ? <span>{formatNumber(project.year, lang, { useGrouping: false })}</span> : null}
-      {project.tools.length ? (
-        <span dir="ltr" className="font-mono text-xs">
-          {project.tools.join(' · ')}
-        </span>
-      ) : null}
-    </div>
-  )
-
-  const body = (
-    <>
-      {head}
-      <Txt value={project.description} lang={lang} as="p" className="measure mt-2" />
-      {meta}
-      {project.url ? (
-        <a
-          href={project.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-3 inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4"
-          style={{ color: 'var(--nq-accent)' }}
-        >
-          {lang === 'ar' ? 'شوف المشروع' : 'View project'}
-          <ArrowUpRight size={15} className="icon-flip" aria-hidden="true" />
-        </a>
-      ) : null}
-    </>
-  )
+  const body = <ProjectBody project={project} lang={lang} />
 
   if (shape === 'list') {
     return (
       <li>{body}</li>
     )
+  }
+  if (shape === 'chrome') {
+    // A polished steel bezel, one sheen across it on hover.
+    return <li className="chrome-card">{body}</li>
+  }
+  if (shape === 'vhs') {
+    // A tape box: split neon edge, scanlines, a tracking bar on hover.
+    return <li className="vhs-card">{body}</li>
+  }
+  if (shape === 'halo') {
+    // A quiet card with one point of light in its corner.
+    return <li className="halo-card">{body}</li>
   }
   if (shape === 'brief') {
     // A briefing note: numbered in the margin the way an agenda is, because a
@@ -1520,29 +1607,18 @@ function ProjectItem({
 
 /* ── Link icons ────────────────────────────────────────────────────────────── */
 
-const LINK_ICON: Record<LinkKind, React.ComponentType<{ size?: number; 'aria-hidden'?: boolean }>> = {
-  email: AtSign,
-  phone: Phone,
-  linkedin: Linkedin,
-  github: Github,
-  behance: Globe,
-  x: Twitter,
-  instagram: Instagram,
-  website: Globe,
-  other: Globe,
-}
-
-function linkHref(kind: LinkKind, value: string): string {
-  if (kind === 'email') return `mailto:${value}`
-  if (kind === 'phone') return `tel:${value.replace(/\s/g, '')}`
-  return value.startsWith('http') ? value : `https://${value}`
-}
 
 /* ── Sections ──────────────────────────────────────────────────────────────── */
 
 type RenderProps = { profile: Profile; template: Template; lang: Lang }
 
-function Section({ which, profile, template, lang }: RenderProps & { which: SectionKey }) {
+/** Every section carries `sec-{key}`, so the site nav can link to it. */
+function Section(props: RenderProps & { which: SectionKey }) {
+  const el = SectionBody(props)
+  return el ? cloneElement(el, { id: `sec-${props.which}` }) : null
+}
+
+function SectionBody({ which, profile, template, lang }: RenderProps & { which: SectionKey }) {
   const s = profile.sections
   const glass = template.glass
   const bento = template.layout === 'bento'
@@ -1567,23 +1643,27 @@ function Section({ which, profile, template, lang }: RenderProps & { which: Sect
             />
           }
         >
-          <ul
-            className={
-              template.card === 'ledger'
-                ? 'ledger'
-                : template.card === 'branch'
-                  ? 'branch'
-                  : template.card === 'float'
-                    ? 'floats'
-                    : template.card === 'list'
-                      ? 'auto-cols-lg'
-                      : 'auto-cols'
-            }
-          >
-            {s.projects.map((p, i) => (
-              <ProjectItem key={p.id} project={p} lang={lang} shape={template.card} index={i} />
-            ))}
-          </ul>
+          <ProjectsFilter projects={s.projects} lang={lang}>
+            {(visible) => (
+              <ul
+                className={
+                  template.card === 'ledger'
+                    ? 'ledger'
+                    : template.card === 'branch'
+                      ? 'branch'
+                      : template.card === 'float'
+                        ? 'floats'
+                        : template.card === 'list'
+                          ? 'auto-cols-lg'
+                          : 'auto-cols'
+                }
+              >
+                {visible.map((p, i) => (
+                  <ProjectItem key={p.id} project={p} lang={lang} shape={template.card} index={i} />
+                ))}
+              </ul>
+            )}
+          </ProjectsFilter>
         </SectionShell>
       )
 
@@ -1609,7 +1689,20 @@ function Section({ which, profile, template, lang }: RenderProps & { which: Sect
 
     case 'activities':
       return (
-        <SectionShell title={t('activities', lang)} glass={glass} span={span} stacked={bento}>
+        <SectionShell
+          title={t('activities', lang)}
+          glass={glass}
+          span={span}
+          stacked={bento}
+          artSide="end"
+          art={
+            <LottieMark
+              src={ACTIVITIES_ART}
+              data-art="1"
+              className="aspect-square w-full max-w-36 lg:max-w-44"
+            />
+          }
+        >
           <ul className="auto-cols">
             {s.activities.map((a) => (
               <li key={a.id}>
@@ -1628,20 +1721,9 @@ function Section({ which, profile, template, lang }: RenderProps & { which: Sect
 
     case 'experience':
       return (
-        <SectionShell title={t('experience', lang)} glass={glass} span={span} stacked={bento}>
-          <ul className="auto-cols-lg">
-            {s.experience.map((e) => (
-              <li key={e.id}>
-                <div className="flex flex-wrap items-baseline gap-x-2">
-                  <Txt value={e.role} lang={lang} as="h3" className="text-lg font-bold" />
-                  <span className="text-[var(--nq-muted-foreground)]">—</span>
-                  <Txt value={e.employer} lang={lang} className="text-[var(--nq-muted-foreground)]" />
-                </div>
-                <DateRange from={e.from} to={e.to} lang={lang} />
-                <Txt value={e.summary} lang={lang} as="p" className="measure mt-2" />
-              </li>
-            ))}
-          </ul>
+        <SectionShell title={t('experience', lang)} glass={glass} span={span} stacked={bento} wide>
+          {/* Summary, career skyline (3D or bars) and timeline (experience.tsx). */}
+          <ExperienceTimeline jobs={s.experience} lang={lang} />
         </SectionShell>
       )
 
@@ -1653,6 +1735,7 @@ function Section({ which, profile, template, lang }: RenderProps & { which: Sect
           glass={glass}
           span={span}
           stacked={bento}
+          wide
           artSide="end"
           art={
             // A single object rather than a scene, so it is sized smaller than
@@ -1664,27 +1747,7 @@ function Section({ which, profile, template, lang }: RenderProps & { which: Sect
             />
           }
         >
-          <div className="space-y-1">
-            <Txt value={e.university} lang={lang} as="p" className="text-lg font-bold" />
-            <Txt value={e.major} lang={lang} as="p" />
-            <p className="text-[var(--nq-muted-foreground)] flex flex-wrap gap-x-4">
-              {typeof e.gpa === 'number' ? (
-                <span>
-                  {lang === 'ar' ? 'المعدّل ' : 'GPA '}
-                  {formatGpa(e.gpa, lang)} / {formatNumber(e.gpaScale, lang)}
-                </span>
-              ) : null}
-              {e.expectedGraduation ? (
-                <span>
-                  {/* A year already behind us is a graduation, not an expectation. */}
-                  {e.expectedGraduation < new Date().getFullYear()
-                    ? lang === 'ar' ? 'تخرّج ' : 'Graduated '
-                    : lang === 'ar' ? 'التخرّج المتوقّع ' : 'Expected '}
-                  {formatNumber(e.expectedGraduation, lang, { useGrouping: false })}
-                </span>
-              ) : null}
-            </p>
-          </div>
+          <EducationBody edu={e} lang={lang} />
         </SectionShell>
       )
     }
@@ -1696,6 +1759,7 @@ function Section({ which, profile, template, lang }: RenderProps & { which: Sect
           glass={glass}
           span={span}
           stacked={bento}
+          wide
           artSide="end"
           art={
             <LottieMark
@@ -1705,7 +1769,7 @@ function Section({ which, profile, template, lang }: RenderProps & { which: Sect
             />
           }
         >
-          <SkillGroups skills={s.skills} lang={lang} />
+          <SkillsBody skills={s.skills} lang={lang} />
         </SectionShell>
       )
 
@@ -1716,6 +1780,7 @@ function Section({ which, profile, template, lang }: RenderProps & { which: Sect
           glass={glass}
           span={span}
           stacked={bento}
+          wide
           artSide="end"
           art={
             <LottieMark
@@ -1727,24 +1792,7 @@ function Section({ which, profile, template, lang }: RenderProps & { which: Sect
             />
           }
         >
-          <ul className="flex flex-wrap gap-3">
-            {s.links.map((l) => {
-              const Icon = LINK_ICON[l.kind]
-              return (
-                <li key={l.id}>
-                  <a
-                    href={linkHref(l.kind, l.value)}
-                    target={l.kind === 'email' || l.kind === 'phone' ? undefined : '_blank'}
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-[var(--nq-radius-md)] border border-[var(--nq-border)] px-3 text-sm transition-colors duration-200 hover:border-[var(--nq-border-strong)]"
-                  >
-                    <Icon size={17} aria-hidden={true} />
-                    <span dir="ltr">{l.value.replace(/^https?:\/\//, '')}</span>
-                  </a>
-                </li>
-              )
-            })}
-          </ul>
+          <ContactBody links={s.links} lang={lang} />
         </SectionShell>
       )
   }
@@ -1752,14 +1800,273 @@ function Section({ which, profile, template, lang }: RenderProps & { which: Sect
 
 /* ── The renderer ──────────────────────────────────────────────────────────── */
 
+/* ── Site nav ──────────────────────────────────────────────────────────────
+   The published page's own top bar (owner, 2026-10-01: after publishing there
+   was no navbar, only a floating language button that matched nothing). It
+   lives INSIDE the template scope, so it takes that template's glass, colours,
+   radii and display face: one bar, twenty-five looks. The person's mark and
+   name at the start, links to the sections that exist, the two toggles at the
+   end; below `lg` the links fold into a menu.
+   ────────────────────────────────────────────────────────────────────────── */
+
+const NAV_SECTIONS: SectionKey[] = ['projects', 'experience', 'volunteering', 'activities', 'education', 'skills', 'links']
+
+const NAV_ICON: Record<SectionKey, typeof Briefcase> = {
+  projects: FolderKanban,
+  experience: Briefcase,
+  volunteering: HeartHandshake,
+  activities: Trophy,
+  education: GraduationCap,
+  skills: Sparkles,
+  links: Mail,
+}
+
+/* Second pass (owner, 2026-10-04: «بيسك وما فيها حركات والاشياء مش بالنص»):
+   a floating three-zone bar — the person at the start, the links in the TRUE
+   centre (a 1fr/auto/1fr grid, so the middle never drifts with the name's
+   length), the tools at the end. A pill glides under whichever link is
+   hovered or being read (scroll-spy); a gradient runs round the rim; the
+   portrait has a turning ring of light; the bar drops in on load, tightens
+   once the page scrolls, and draws a reading-progress line along its foot.
+   Below `lg` the links fold into a panel that slides down, the burger
+   morphing into a cross. Everything that moves is transform or opacity. */
+function SiteNav({
+  profile,
+  template,
+  lang,
+  sections,
+  sticky,
+}: RenderProps & { sections: SectionKey[]; sticky: boolean }) {
+  const [open, setOpen] = useState(false)
+  const [active, setActive] = useState<SectionKey | null>(null)
+  const [hover, setHover] = useState<SectionKey | null>(null)
+  const [scrolled, setScrolled] = useState(false)
+  const [tick, setTick] = useState(0)
+  const headerRef = useRef<HTMLElement>(null)
+  const linksRef = useRef<HTMLElement>(null)
+  const pillRef = useRef<HTMLSpanElement>(null)
+  // After a click the chosen link holds while the page scrolls to it.
+  const lockUntil = useRef(0)
+  const name = resolveField(profile.fields.fullName, lang)?.text ?? ''
+  const links = NAV_SECTIONS.filter((k) => sections.includes(k))
+  const linksKey = links.join(',')
+  const glass = GLASS[template.glass]
+  const navLabel = lang === 'ar' ? 'أقسام الصفحة' : 'Page sections'
+
+  // Which section is being read. One decision, called from both the scroll
+  // handler and the observer so neither overwrites the other:
+  //   - a link was just clicked → it holds while the page scrolls to it;
+  //   - above the first section → nothing;
+  //   - at the very bottom → the last section (the last ones can never rise
+  //     into the band);
+  //   - otherwise → the topmost section inside a band ~a third of the way
+  //     down. The observer reports only CHANGES, so the band's contents are
+  //     kept in a set; reading the changed entries alone lit «نشاطات» while
+  //     «خبرة عملية» filled the screen.
+  const inBand = useRef(new Set<Element>())
+  const decide = useCallback(() => {
+    if (Date.now() < lockUntil.current) return
+    const all = [...document.querySelectorAll<HTMLElement>('section[id^="sec-"]')]
+    if (!all.length) return
+    if (all[0].getBoundingClientRect().top > window.innerHeight * 0.4) return setActive(null)
+    const max = document.documentElement.scrollHeight - window.innerHeight
+    if (max > 0 && window.scrollY >= max - 2) return setActive(all[all.length - 1].id.slice(4) as SectionKey)
+    const top = all.find((el) => inBand.current.has(el))
+    if (top) setActive(top.id.slice(4) as SectionKey)
+  }, [])
+
+  // Scroll: the progress line, the tightened state, the reading position.
+  useEffect(() => {
+    let raf = 0
+    const read = () => {
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(() => {
+        const max = document.documentElement.scrollHeight - window.innerHeight
+        headerRef.current?.style.setProperty('--nav-progress', (max > 0 ? window.scrollY / max : 0).toFixed(4))
+        setScrolled(window.scrollY > 24)
+        decide()
+      })
+    }
+    read()
+    window.addEventListener('scroll', read, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', read)
+      cancelAnimationFrame(raf)
+    }
+  }, [decide])
+
+  useEffect(() => {
+    const els = [...document.querySelectorAll<HTMLElement>('section[id^="sec-"]')]
+    if (!els.length) return
+    const band = inBand.current
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) band.add(e.target)
+          else band.delete(e.target)
+        }
+        decide()
+      },
+      { rootMargin: '-30% 0px -60% 0px' }
+    )
+    els.forEach((e) => io.observe(e))
+    return () => {
+      io.disconnect()
+      band.clear()
+    }
+  }, [linksKey, decide])
+
+  // Re-measure the pill on resize and when fonts settle.
+  useEffect(() => {
+    const bump = () => setTick((n) => n + 1)
+    window.addEventListener('resize', bump)
+    document.fonts?.ready.then(bump).catch(() => {})
+    return () => window.removeEventListener('resize', bump)
+  }, [])
+
+  // The gliding pill. Measured from the edge the text starts at, so it lands
+  // under the right word in both directions.
+  const target = hover ?? active
+  useEffect(() => {
+    const pill = pillRef.current
+    const box = linksRef.current
+    if (!pill || !box) return
+    const el = target ? box.querySelector<HTMLElement>(`[data-k="${target}"]`) : null
+    if (!el) {
+      pill.style.opacity = '0'
+      return
+    }
+    const b = box.getBoundingClientRect()
+    const r = el.getBoundingClientRect()
+    const rtl = getComputedStyle(box).direction === 'rtl'
+    const x = rtl ? r.right - b.right : r.left - b.left
+    pill.style.inlineSize = `${r.width}px`
+    pill.style.transform = `translateX(${x}px)`
+    pill.style.opacity = '1'
+  }, [target, lang, tick, scrolled])
+
+  // Escape closes the panel.
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setOpen(false)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open])
+
+  const linkItems = (inPanel: boolean) =>
+    links.map((k, i) => {
+      const Icon = NAV_ICON[k]
+      return (
+        <a
+          key={k}
+          href={`#sec-${k}`}
+          data-k={inPanel ? undefined : k}
+          className={cn('site-nav-link', active === k && 'is-active')}
+          aria-current={active === k ? 'location' : undefined}
+          style={{ ['--i' as string]: i }}
+          onMouseEnter={inPanel ? undefined : () => setHover(k)}
+          onFocus={inPanel ? undefined : () => setHover(k)}
+          onBlur={inPanel ? undefined : () => setHover(null)}
+          onClick={() => {
+            setActive(k)
+            lockUntil.current = Date.now() + 1200
+            if (inPanel) setOpen(false)
+          }}
+        >
+          <Icon size={16} aria-hidden="true" className="site-nav-icon" />
+          <span>{t(k, lang)}</span>
+        </a>
+      )
+    })
+
+  return (
+    <header
+      ref={headerRef}
+      className={cn('site-nav', sticky && 'is-sticky', scrolled && sticky && 'is-scrolled', open && 'is-open')}
+    >
+      <div className="site-nav-wrap">
+        <div className={cn(glass, 'site-nav-bar')}>
+          <a href="#top" className="site-nav-brand" aria-label={name}>
+            <span className="site-nav-mark" aria-hidden="true">
+              <span className="site-nav-ring" />
+              <span className="site-nav-face">
+                {profile.avatar ? (
+                  // eslint-disable-next-line @next/next/no-img-element -- the student's own photo
+                  <img src={profile.avatar} alt="" />
+                ) : (
+                  initialsOf(name)
+                )}
+              </span>
+            </span>
+            <span className="site-nav-name" style={{ fontFamily: 'var(--font-display)' }}>
+              {name}
+            </span>
+          </a>
+
+          <nav
+            ref={linksRef}
+            aria-label={navLabel}
+            className="site-nav-links"
+            onMouseLeave={() => setHover(null)}
+          >
+            <span ref={pillRef} className="site-nav-pill" aria-hidden="true" />
+            {linkItems(false)}
+          </nav>
+
+          <div className="site-nav-tools">
+            <LangToggle compact />
+            <ThemeToggle />
+            {links.length ? (
+              <button
+                type="button"
+                className="site-nav-menu"
+                aria-expanded={open}
+                aria-controls="site-nav-panel"
+                aria-label={lang === 'ar' ? (open ? 'إغلاق القائمة' : 'القائمة') : open ? 'Close menu' : 'Menu'}
+                onClick={() => setOpen((v) => !v)}
+              >
+                <span className="site-nav-burger" aria-hidden="true">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+              </button>
+            ) : null}
+          </div>
+
+          {sticky ? <span className="site-nav-progress" aria-hidden="true" /> : null}
+        </div>
+
+        <nav
+          id="site-nav-panel"
+          aria-label={navLabel}
+          className={cn(glass, 'site-nav-panel')}
+          aria-hidden={!open}
+          inert={!open}
+        >
+          {linkItems(true)}
+        </nav>
+      </div>
+    </header>
+  )
+}
+
 export function TemplateRenderer({
   profile,
   template,
   lang,
   preview = false,
-}: RenderProps & { preview?: boolean }) {
+  nav,
+}: RenderProps & {
+  preview?: boolean
+  /** The site's own top bar: sticky on the live page, static inside builder
+   *  chrome (which is already sticky), absent in thumbnails. */
+  nav?: 'sticky' | 'static'
+}) {
   const scope = useRef<HTMLDivElement>(null)
   useTilt(scope)
+  const sectionsRef = useRef<HTMLDivElement>(null)
+  useMasonry(sectionsRef, template.layout === 'bento')
 
   // The single gate: only sections that actually have content, in template
   // order. Nothing downstream can render an empty section.
@@ -1775,6 +2082,7 @@ export function TemplateRenderer({
   return (
     <div
       ref={scope}
+      id="top"
       className="tpl"
       data-template={template.id}
       data-motion-sig={template.motion}
@@ -1831,13 +2139,18 @@ export function TemplateRenderer({
 
       {/* Full-screen width. Line length is protected inside each section by
           `auto-cols` and `measure`, not by squeezing the page into a column. */}
-      <div className="tpl-content container-wide py-10 md:py-16">
+      {nav ? (
+        <SiteNav profile={profile} template={template} lang={lang} sections={sections} sticky={nav === 'sticky'} />
+      ) : null}
+
+      <div className={cn('tpl-content container-wide pb-10 md:pb-16', nav ? 'pt-4 md:pt-8' : 'pt-10 md:pt-16')}>
         <Hero profile={profile} template={template} lang={lang} />
 
         {/* Bento: the sections sit beside each other rather than in one column.
             Empty sections are still dropped upstream, and `grid-auto-flow: dense`
             closes the gap they would otherwise leave. */}
         <div
+          ref={sectionsRef}
           className={cn(
             // `sections` is a stable hook: ورقة opens the gaps up so the desk
             // shows between its sheets.

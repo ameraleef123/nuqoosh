@@ -4,8 +4,8 @@
  * The second hero split the card in two: a band of sky on top and a plain
  * panel of text under it. The owner did not want halves. Now the horizon
  * fills the card edge to edge: sky above, the sun's rays fanning from the
- * horizon line at the END side, three ridges of hills along the foot with
- * mist in the valleys — and the writing stands in the sky at the START side
+ * horizon line at the END side, a treeline of pines along the foot with
+ * mist lying under them — and the writing stands in the sky at the START side
  * while the portrait rises on the horizon where the sun would be.
  *
  * The SVG is stretched to the card (`preserveAspectRatio="none"`) so the
@@ -51,12 +51,11 @@ export function DawnHorizon() {
         })}
       </g>
 
-      {/* Far ridge, mist in the valley, two nearer ridges. The hills dip
-          under the sun so the portrait stands in a saddle. */}
-      <path className="dawn-ridge" data-depth="3" d={ridge(HORIZON + 6, [[0, 292], [110, 266], [240, 284], [360, 254], [500, 278], [620, 258], [740, 282], [830, 296], [930, 294], [1040, 262], [1140, 276], [1200, 268]])} />
+      {/* The ground the trees stand on, and the mist lying over it. The hills
+          that were here were replaced by a treeline of Lottie pines (the owner
+          asked for trees), placed by the renderer along the card's foot. */}
       <rect className="dawn-mist-band" x="0" y={HORIZON - 34} width={W} height="80" fill="url(#dawn-mist)" />
-      <path className="dawn-ridge" data-depth="2" d={ridge(HORIZON + 44, [[0, 334], [100, 318], [220, 330], [340, 308], [480, 328], [600, 312], [720, 334], [860, 338], [980, 320], [1100, 316], [1200, 330]])} />
-      <path className="dawn-ridge" data-depth="1" d={ridge(HORIZON + 84, [[0, 374], [140, 360], [280, 370], [420, 354], [560, 368], [700, 356], [840, 372], [980, 358], [1120, 370], [1200, 364]])} />
+      <path className="dawn-ground" d={`M-20 ${H} L-20 ${HORIZON + 10} C 200 ${HORIZON + 2}, 400 ${HORIZON + 14}, 600 ${HORIZON + 6} C 800 ${HORIZON - 2}, 1000 ${HORIZON + 12}, ${W + 20} ${HORIZON + 4} L ${W + 20} ${H} Z`} />
     </svg>
   )
 }

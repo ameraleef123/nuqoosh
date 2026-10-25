@@ -105,7 +105,7 @@ export default function DonePage() {
             <Wordmark withLatin />
           </Link>
           <div className="flex items-center gap-2">
-            <LangToggle />
+            <LangToggle compact />
             <ThemeToggle />
           </div>
         </div>
@@ -177,7 +177,7 @@ export default function DonePage() {
               {qr ? (
                 <a
                   href={qr}
-                  download={`nuqush-${pub.latinHandle}.png`}
+                  download={`nuqoosh-${pub.latinHandle}.png`}
                   className="inline-flex min-h-11 items-center rounded-[var(--nq-radius-md)] border border-[var(--nq-border-strong)] px-4 text-sm font-medium"
                 >
                   نزّل الصورة

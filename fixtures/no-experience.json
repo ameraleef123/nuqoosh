@@ -1,12 +1,12 @@
 {
-  "_comment": "THE DEFAULT CASE. Every template is judged against this fixture first. No jobs, no phone, and exactly two fields translated to English (fullName and the first project title) so that per-field bilingual fallback is visible rather than theoretical.",
-  "handle": "ليان-الشوابكة",
-  "latinHandle": "layan-shawabkeh",
+  "_comment": "TEST-ONLY edge case (no jobs, no phone), checked by scripts/verify.mjs and never shown in the gallery or previews; the person is a labelled sample, not an invented name. Every template is judged against this fixture first. No jobs, no phone, and exactly two fields translated to English (fullName and the first project title) so that per-field bilingual fallback is visible rather than theoretical.",
+  "handle": "نموذج-طالب",
+  "latinHandle": "sample-student",
   "templateId": "saqee",
   "theme": "system",
   "plan": "free",
   "fields": {
-    "fullName": { "ar": "ليان الشوابكة", "en": "Layan Al-Shawabkeh" },
+    "fullName": { "ar": "نموذج طالب", "en": "Sample Student" },
     "tagline": { "ar": "طالبة هندسة برمجيات، بتعلّم بالمشاريع أكتر من الكتب" },
     "about": {
       "ar": "سنة ثانية بهندسة البرمجيات. أغلب شغلي لهلق من مشاريع المساقات، وبحب الشغل اللي بينحلّ فيه مشكلة حقيقية لناس حقيقية. بدرّب زمايلي بنادي البرمجة كل أسبوع."
@@ -67,8 +67,8 @@
       { "id": "s6", "name": { "ar": "شرح وتدريب" }, "group": "soft" }
     ],
     "links": [
-      { "id": "l1", "kind": "email", "value": "layan.shawabkeh@example.com" },
-      { "id": "l2", "kind": "github", "value": "https://github.com/layan-sh" }
+      { "id": "l1", "kind": "email", "value": "student@example.com" },
+      { "id": "l2", "kind": "github", "value": "https://github.com/example" }
     ]
   }
 }

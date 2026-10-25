@@ -102,6 +102,64 @@ export function formatRange(from: string | undefined, to: string | undefined, la
   return `${a} – ${b}`
 }
 
+const PRESENT_RE = /^(present|current|now|ongoing|today|حاليا|حالياً|الان|الآن|حتى الان|حتى الآن)$/i
+
+export function isPresent(value: string | undefined): boolean {
+  return !!value && PRESENT_RE.test(value.trim())
+}
+
+/** A CV date as a month count, or null. `present` is this month. */
+function monthOf(value: string | undefined): { m: number; hasMonth: boolean } | null {
+  if (!value) return null
+  const v = value.trim()
+  if (PRESENT_RE.test(v)) {
+    const d = new Date()
+    return { m: d.getFullYear() * 12 + d.getMonth(), hasMonth: true }
+  }
+  const iso = v.match(/^((?:19|20)\d{2})-(\d{2})/)
+  if (iso) return { m: parseInt(iso[1], 10) * 12 + parseInt(iso[2], 10) - 1, hasMonth: true }
+  const m = v.match(/^(?:([a-z]+)\.?\s+)?((?:19|20)\d{2})$/i)
+  if (!m) return null
+  const year = parseInt(m[2], 10)
+  if (!m[1]) return { m: year * 12, hasMonth: false }
+  const idx = MONTHS_EN.findIndex((mo) => m[1].toLowerCase().startsWith(mo.toLowerCase()))
+  return idx < 0 ? null : { m: year * 12 + idx, hasMonth: true }
+}
+
+/** A job's span in months: [start, end) as month indices, or null. Month-to-
+ *  month ranges count both ends, the way a CV reader counts them. */
+export function jobMonths(from: string | undefined, to: string | undefined): { start: number; end: number } | null {
+  const a = monthOf(from)
+  const b = monthOf(to)
+  if (!a || !b || b.m < a.m) return null
+  const end = b.m + (a.hasMonth && b.hasMonth ? 1 : 0)
+  return end > a.m ? { start: a.m, end } : null
+}
+
+/** «سنة و٣ أشهر» / "1 yr 3 mos" for a month count. */
+export function formatMonths(total: number, lang: Lang): string {
+  if (total <= 0) return ''
+  const y = Math.floor(total / 12)
+  const mo = total % 12
+  if (lang === 'en') {
+    const parts = []
+    if (y) parts.push(`${y} yr${y > 1 ? 's' : ''}`)
+    if (mo) parts.push(`${mo} mo${mo > 1 ? 's' : ''}`)
+    return parts.join(' ')
+  }
+  const n = (x: number) => formatNumber(x, 'ar')
+  const years = y === 1 ? 'سنة' : y === 2 ? 'سنتان' : y <= 10 ? `${n(y)} سنوات` : `${n(y)} سنة`
+  const months = mo === 1 ? 'شهر' : mo === 2 ? 'شهران' : mo <= 10 ? `${n(mo)} أشهر` : `${n(mo)} شهرًا`
+  if (y && mo) return `${years} و${months}`
+  return y ? years : months
+}
+
+/** «سنة و٣ أشهر» / "1 yr 3 mos" — or '' when the dates do not parse. */
+export function formatDuration(from: string | undefined, to: string | undefined, lang: Lang): string {
+  const span = jobMonths(from, to)
+  return span ? formatMonths(span.end - span.start, lang) : ''
+}
+
 /* ── UI strings ────────────────────────────────────────────────────────────
    Colloquial, warm, second person. Never form-speak: no «يرجى إدخال»,
    no «حقل مطلوب», no «خطأ».

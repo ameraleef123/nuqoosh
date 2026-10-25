@@ -13,10 +13,10 @@ import type { SectionOrderVariant } from './profile'
  * block in scripts/contrast.py.
  */
 
-export type TemplateBackground = 'frost' | 'prism' | 'dawn' | 'ink' | 'paper' | 'sprout' | 'night' | 'air' | 'stone' | 'grid' | 'deep' | 'shade' | 'spark' | 'signal' | 'volt' | 'bloom' | 'breeze' | 'lattice' | 'city' | 'atlas' | 'gallery' | 'boardroom'
+export type TemplateBackground = 'frost' | 'prism' | 'dawn' | 'ink' | 'paper' | 'sprout' | 'night' | 'air' | 'stone' | 'grid' | 'deep' | 'shade' | 'spark' | 'signal' | 'volt' | 'bloom' | 'breeze' | 'lattice' | 'city' | 'atlas' | 'gallery' | 'boardroom' | 'soul' | 'mercury' | 'synth'
 export type TemplateMotion = 'crisp' | 'drift' | 'rise' | 'editorial' | 'glow' | 'soft'
-export type HeroLayout = 'centered' | 'split' | 'stacked' | 'editorial' | 'feature' | 'cover' | 'orbit' | 'ribbon' | 'gate' | 'blocks' | 'porthole' | 'sunlit' | 'breakout' | 'coil' | 'mast' | 'hanging' | 'kite' | 'screen' | 'window' | 'pin' | 'frame' | 'table' | 'seedling'
-export type ProjectCardShape = 'panel' | 'tile' | 'list' | 'ledger' | 'branch' | 'lume' | 'float' | 'carved' | 'block' | 'pebble' | 'cast' | 'ember' | 'ping' | 'live' | 'petal' | 'slat' | 'inlay' | 'marquee' | 'legend' | 'poster' | 'brief'
+export type HeroLayout = 'centered' | 'split' | 'stacked' | 'editorial' | 'feature' | 'cover' | 'orbit' | 'ribbon' | 'gate' | 'blocks' | 'porthole' | 'sunlit' | 'breakout' | 'coil' | 'mast' | 'hanging' | 'kite' | 'screen' | 'window' | 'pin' | 'frame' | 'table' | 'seedling' | 'heart' | 'droplet' | 'tape'
+export type ProjectCardShape = 'panel' | 'tile' | 'list' | 'ledger' | 'branch' | 'lume' | 'float' | 'carved' | 'block' | 'pebble' | 'cast' | 'ember' | 'ping' | 'live' | 'petal' | 'slat' | 'inlay' | 'marquee' | 'legend' | 'poster' | 'brief' | 'halo' | 'chrome' | 'vhs'
 export type GlassIntensity = 'subtle' | 'default' | 'strong'
 
 /** How the sections below the hero are arranged. */
@@ -45,6 +45,9 @@ export type TemplateMedia = {
    *  LOADER — it assembles and tears down — so it is whole for only part of
    *  its cycle and looks broken the rest of the time. */
   heroCornerSegment?: readonly [number, number]
+  /** Art repeated along the FOOT of the hero — فجر's treeline. One file, drawn
+   *  several times at different sizes and speeds, so a forest costs one fetch. */
+  heroGround?: string
 }
 
 export type Template = {
@@ -76,7 +79,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'saqee',
     name: 'صقيع',
-    mood: 'برد نظيف وواضح، بلا زحمة',
+    mood: 'برودةٌ نقيّة وواضحة، بلا ازدحام',
     lean: 'light',
     free: true,
     built: true,
@@ -98,7 +101,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'ballour',
     name: 'بلّور',
-    mood: 'لمعان متعدّد الألوان، فيه حياة',
+    mood: 'بريقٌ متعدّد الألوان ينبض بالحياة',
     lean: 'light',
     free: true,
     built: true,
@@ -119,7 +122,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'fajr',
     name: 'فجر',
-    mood: 'أوّل ضوء، من العتمة للدفا',
+    mood: 'أوّل الضوء، من العتمة إلى الدفء',
     lean: 'dark',
     free: true,
     built: true,
@@ -139,13 +142,17 @@ export const TEMPLATES: Template[] = [
       backgroundFit: 'cover',
       // The hero character: a flock in silhouette, sweeping the cover strip.
       hero: '/lottie/dawn-birds.lottie',
+      // The treeline along the horizon: one pine bending in the wind
+      // (LottieFiles 56826, 20 KB, vector, whole at every frame), drawn seven
+      // times. The owner asked for trees in place of the drawn hills.
+      heroGround: '/lottie/pine.json',
     },
     fonts: { display: 'cairo', body: 'plex-arabic' },
   },
   {
     id: 'hibr',
     name: 'حبر',
-    mood: 'حبر أسود على ورق، كلامك هو البطل',
+    mood: 'حبرٌ أسود على ورق، وكلماتك هي البطل',
     lean: 'dark',
     free: true,
     built: true,
@@ -167,7 +174,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'waraqa',
     name: 'ورقة',
-    mood: 'ورق وحبر، بلا ضجيج',
+    mood: 'ورقٌ وحبر، بلا ضجيج',
     lean: 'light',
     free: true,
     built: true,
@@ -180,7 +187,7 @@ export const TEMPLATES: Template[] = [
     motion: 'editorial',
     hero: 'centered',
     card: 'ledger',
-    order: 'B',
+    order: 'A', // owner, 2026-10-04: one section order for every template
     layout: 'stack',
     media: {
       // Paper planes gliding behind the sheets, tiled across the viewport the
@@ -197,7 +204,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'badira',
     name: 'بادِرة',
-    mood: 'أوّل خضرة تطلع، وأنت لسّا بالبداية',
+    mood: 'أوّل خضرةٍ تنبت، وأنت في البداية',
     lean: 'light',
     free: true,
     built: true,
@@ -223,8 +230,9 @@ export const TEMPLATES: Template[] = [
     motion: 'rise',
     hero: 'seedling',
     card: 'branch',
-    order: 'C',
-    layout: 'bento',
+    order: 'A', // owner, 2026-10-04: one section order for every template
+    // Owner, 2026-10-04: every template uses the same ordered section layout.
+    layout: 'stack',
     media: {
       // A field growing along the bottom edge of the viewport, under every
       // card: the page rises out of it. 7 KB.
@@ -236,7 +244,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'thurayya',
     name: 'ثُرَيّا',
-    mood: 'نجوم صغيرة كثيرة، ومع بعضها بتضوّي',
+    mood: 'نجومٌ صغيرة كثيرة، تتألّق معًا',
     lean: 'dark',
     free: true,
     built: true,
@@ -267,7 +275,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'rafif',
     name: 'رَفيف',
-    mood: 'رفّة هوا خفيفة، وكل شي فيه مساحة',
+    mood: 'رفّة هواءٍ خفيفة، ولكلّ شيءٍ مساحته',
     lean: 'light',
     free: true,
     built: true,
@@ -284,7 +292,7 @@ export const TEMPLATES: Template[] = [
     motion: 'soft',
     hero: 'ribbon',
     card: 'float',
-    order: 'B',
+    order: 'A', // owner, 2026-10-04: one section order for every template
     layout: 'stack',
     media: {
       // No fetched backdrop any more: feathers and currents are drawn
@@ -299,7 +307,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'siq',
     name: 'سِيق',
-    mood: 'ممرّ محفور بالصخر، وآخره ضوء',
+    mood: 'ممرٌّ محفورٌ في الصخر، وفي آخره ضوء',
     lean: 'dark',
     free: true,
     built: true,
@@ -317,7 +325,7 @@ export const TEMPLATES: Template[] = [
     motion: 'crisp',
     hero: 'gate',
     card: 'carved',
-    order: 'C',
+    order: 'A', // owner, 2026-10-04: one section order for every template
     layout: 'stack',
     media: {
       // The canyon itself: red walls, a gap of sky, birds crossing it. One
@@ -333,7 +341,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'takwin',
     name: 'تَكوين',
-    mood: 'أشكال بسيطة، مرتّبة بقصد',
+    mood: 'أشكالٌ بسيطة، مرتّبةٌ عن قصد',
     lean: 'light',
     free: true,
     built: true,
@@ -350,8 +358,9 @@ export const TEMPLATES: Template[] = [
     motion: 'crisp',
     hero: 'blocks',
     card: 'block',
-    order: 'B',
-    layout: 'bento',
+    order: 'A', // owner, 2026-10-04: one section order for every template
+    // Owner, 2026-10-04: every template uses the same ordered section layout.
+    layout: 'stack',
     media: {
       // Outlined forms drifting: the same vocabulary as the hero, hollow.
       // 2 KB.
@@ -365,7 +374,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'muheet',
     name: 'مُحيط',
-    mood: 'قاع هادي، وضوء نازل من فوق',
+    mood: 'قاعٌ هادئ، وضوءٌ ينسكب من الأعلى',
     lean: 'dark',
     free: true,
     built: true,
@@ -381,7 +390,7 @@ export const TEMPLATES: Template[] = [
     motion: 'drift',
     hero: 'porthole',
     card: 'pebble',
-    order: 'C',
+    order: 'A', // owner, 2026-10-04: one section order for every template
     layout: 'stack',
     media: {
       // A shoal crossing the middle water, tiled at three depths. 9 KB.
@@ -395,7 +404,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'fayi',
     name: 'فَيء',
-    mood: 'ضوء بعد الظهر، وظلّ بيطوّل',
+    mood: 'ضوء العصر، وظلٌّ يطول',
     lean: 'light',
     free: true,
     built: true,
@@ -413,7 +422,7 @@ export const TEMPLATES: Template[] = [
     motion: 'soft',
     hero: 'sunlit',
     card: 'cast',
-    order: 'B',
+    order: 'A', // owner, 2026-10-04: one section order for every template
     layout: 'stack',
     media: {
       // Leaf shadows drifting down the wall. Tinted to the shade colour, never
@@ -428,7 +437,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'himma',
     name: 'هِمّة',
-    mood: 'اندفاع، وشغف ما بستنى إذن',
+    mood: 'اندفاعٌ وشغفٌ لا ينتظر الإذن',
     lean: 'light',
     free: true,
     built: true,
@@ -447,7 +456,8 @@ export const TEMPLATES: Template[] = [
     hero: 'breakout',
     card: 'ember',
     order: 'A',
-    layout: 'bento',
+    // Owner, 2026-10-04: every template uses the same ordered section layout.
+    layout: 'stack',
     media: {
       // Embers drifting up the page, tinted to the crimson. 3 KB.
       background: '/lottie/embers.lottie',
@@ -461,7 +471,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'mada',
     name: 'مَدى',
-    mood: 'إرسال هادي، وبعيد يوصل',
+    mood: 'إشارةٌ هادئة تبلغ البعيد',
     lean: 'dark',
     free: true,
     built: true,
@@ -485,7 +495,7 @@ export const TEMPLATES: Template[] = [
     motion: 'crisp',
     hero: 'mast',
     card: 'ping',
-    order: 'C',
+    order: 'A', // owner, 2026-10-04: one section order for every template
     layout: 'stack',
     // No fetched art: the mast is drawn (components/templates/mast.tsx).
     fonts: { display: 'cairo', body: 'plex-arabic' },
@@ -493,7 +503,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'tesla',
     name: 'تسلا',
-    mood: 'كهربا صافية، وقوس بيقفز الفراغ',
+    mood: 'كهرباء صافية، وقوسٌ يقفز فوق الفراغ',
     lean: 'dark',
     free: true,
     built: true,
@@ -508,7 +518,7 @@ export const TEMPLATES: Template[] = [
     motion: 'glow',
     hero: 'coil',
     card: 'live',
-    order: 'B',
+    order: 'A', // owner, 2026-10-04: one section order for every template
     layout: 'stack',
     media: {
       // No backdrop. This carried a tiled Lottie of static sparks and it cost
@@ -526,7 +536,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'sakura',
     name: 'ساكورا',
-    mood: 'زهر كرز، وهدوء فيه فراغ',
+    mood: 'زهر الكرز، وهدوءٌ فيه متّسع',
     lean: 'light',
     free: true,
     built: true,
@@ -544,7 +554,7 @@ export const TEMPLATES: Template[] = [
     motion: 'soft',
     hero: 'hanging',
     card: 'petal',
-    order: 'C',
+    order: 'A', // owner, 2026-10-04: one section order for every template
     layout: 'stack',
     media: {
       // No `background` here on purpose: the petals are DRAWN (petal-fall.tsx),
@@ -564,7 +574,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'naseem',
     name: 'نسيم',
-    mood: 'هواء وفراغ',
+    mood: 'هواءٌ ومتّسع',
     lean: 'light',
     free: true,
     built: true,
@@ -602,7 +612,7 @@ export const TEMPLATES: Template[] = [
     motion: 'drift',
     hero: 'kite',
     card: 'slat',
-    order: 'B',
+    order: 'A', // owner, 2026-10-04: one section order for every template
     layout: 'stack',
     media: {
       // Three kites climbing, strings trailing. 7.8 KB, vector, 6 layers.
@@ -613,7 +623,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'mashrabiya',
     name: 'مَشرَبيّة',
-    mood: 'خشب محفور، وضوء بيتسرّب منه',
+    mood: 'خشبٌ محفور، وضوءٌ يتسلّل منه',
     lean: 'dark',
     free: true,
     built: true,
@@ -648,7 +658,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'newyork',
     name: 'نيويورك',
-    mood: 'أبراج وإضاءات ما بتنام',
+    mood: 'أبراجٌ وأضواءٌ لا تنام',
     lean: 'dark',
     free: true,
     built: true,
@@ -668,7 +678,7 @@ export const TEMPLATES: Template[] = [
     motion: 'crisp',
     hero: 'window',
     card: 'marquee',
-    order: 'C',
+    order: 'A', // owner, 2026-10-04: one section order for every template
     layout: 'stack',
     media: {
       // The owner's pick (LottieFiles 33627): a line-art cityscape that runs
@@ -681,7 +691,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'alam',
     name: 'العالم',
-    mood: 'خريطة العالم، وإنت نقطة عليها',
+    mood: 'خريطة العالم، وأنت نقطةٌ عليها',
     lean: 'light',
     free: true,
     built: true,
@@ -700,7 +710,7 @@ export const TEMPLATES: Template[] = [
     motion: 'soft',
     hero: 'pin',
     card: 'legend',
-    order: 'B',
+    order: 'A', // owner, 2026-10-04: one section order for every template
     layout: 'stack',
     media: {
       // The world is the PAGE, not a picture inside the hero. It started in
@@ -721,7 +731,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'fann',
     name: 'فن',
-    mood: 'صالة عرض، وإنت أول لوحة فيها',
+    mood: 'قاعة عرض، وأنت أوّل لوحةٍ فيها',
     lean: 'light',
     free: true,
     built: true,
@@ -753,7 +763,7 @@ export const TEMPLATES: Template[] = [
   {
     id: 'majlis',
     name: 'مَجلِس',
-    mood: 'طاولة اجتماع، وإنت على رأسها',
+    mood: 'طاولة اجتماع، وأنت على رأسها',
     lean: 'light',
     free: true,
     built: true,
@@ -784,7 +794,7 @@ export const TEMPLATES: Template[] = [
     motion: 'crisp',
     hero: 'table',
     card: 'brief',
-    order: 'B',
+    order: 'A', // owner, 2026-10-04: one section order for every template
     layout: 'stack',
     media: {
       // A handshake, closing. 7 KB, and whole at every frame — checked, after
@@ -793,6 +803,83 @@ export const TEMPLATES: Template[] = [
       hero: '/lottie/handshake.lottie',
     },
     fonts: { display: 'cairo', body: 'plex-arabic' },
+  },
+  {
+    id: 'iman',
+    name: 'إيمان',
+    mood: 'نورٌ في القلب لا ينطفئ',
+    lean: 'dark',
+    free: true,
+    built: true,
+    // The owner named it, and after a first build as a mosque asked for faith
+    // as a thing of the SOUL and the HEART, not of buildings (2026-10-01):
+    // «خليه إيمان يرمز لاشي بالروح وبالقلب مش مساجد». So the body is light.
+    //
+    // The hero is a HEART OF LIGHT that beats — two pulses then rest, the
+    // rhythm of a heart — with a ring of light leaving it on every beat, fine
+    // rays turning around it, motes drifting up into it, and the portrait at
+    // its centre: the light is the person's own. The page is a quiet dark
+    // with veils of soft light drifting through it, a column of light rising
+    // from its foot, motes rising toward it the way a prayer is said to
+    // rise, and stars. Cards carry a single point of light in their corner.
+    //
+    // Violet-indigo night with a warm candle light; a pearl-lilac dusk by
+    // day. Amiri for the display face.
+    background: 'soul',
+    glass: 'default',
+    motion: 'glow',
+    hero: 'heart',
+    card: 'halo',
+    order: 'A', // owner, 2026-10-04: one section order for every template
+    layout: 'stack',
+    // Nothing fetched: the light is drawn (components/templates/soul.tsx).
+    fonts: { display: 'amiri', body: 'plex-arabic' },
+  },
+  {
+    id: 'zibaq',
+    name: 'زِئبق',
+    mood: 'معدنٌ سائل، يتشكّل ولا ينكسر',
+    lean: 'light',
+    free: false,
+    built: true,
+    // Template 24 (2026-10-01). The owner asked for two templates that are
+    // different, eye-catching, with strange names. This one is a MATERIAL,
+    // not a place: mercury, the metal that is a liquid. A studio of chrome
+    // droplets with an oil-slick film; the hero is a living drop under a goo
+    // filter whose satellites swell out, pinch off and fall back in, with the
+    // portrait at its centre in a turning ring of iridescence. Chrome-bezel
+    // cards with a sheen on hover. Drawn: components/templates/mercury.tsx.
+    background: 'mercury',
+    glass: 'default',
+    motion: 'drift',
+    hero: 'droplet',
+    card: 'chrome',
+    order: 'A',
+    layout: 'stack',
+    fonts: { display: 'cairo', body: 'plex-arabic' },
+  },
+  {
+    id: 'cassette',
+    name: 'كاسيت',
+    mood: 'ليلةٌ من الثمانينات، وشريطٌ لا يتوقّف',
+    lean: 'dark',
+    free: false,
+    built: true,
+    // Template 25 (2026-10-01). Synthwave: a striped neon sun sinking behind
+    // wireframe mountains, a grid floor running at the viewer for ever, stars;
+    // a pastel vaporwave dusk by day. The hero is a CASSETTE with the name on
+    // its sunset label, reels turning, an equaliser bouncing, and the
+    // portrait stuck on it like a sticker. VHS cards: a split neon edge,
+    // scanlines, a tracking bar on hover. Drawn: components/templates/cassette.tsx.
+    background: 'synth',
+    glass: 'default',
+    motion: 'glow',
+    hero: 'tape',
+    card: 'vhs',
+    order: 'A', // owner, 2026-10-04: one section order for every template
+    // Owner, 2026-10-04: every template uses the same ordered section layout.
+    layout: 'stack',
+    fonts: { display: 'almarai', body: 'plex-arabic' },
   },
 ]
 
@@ -833,4 +920,50 @@ export const TOTAL_TEMPLATES = TEMPLATES.length + PLANNED.length // 28
 
 export function getTemplate(id: string): Template {
   return TEMPLATES.find((t) => t.id === id) ?? TEMPLATES[0]
+}
+
+/* ── English names and moods ───────────────────────────────────────────────
+   The registry's `name` and `mood` are Arabic, the source language. The site
+   chrome (landing, gallery, previews) switches language, so each template
+   needs an English face too (2026-10-04: the gallery showed Arabic names in
+   an English, left-to-right page). Names are what an English reader would
+   call the template, not a transliteration.
+   ────────────────────────────────────────────────────────────────────────── */
+
+const EN: Record<string, { name: string; mood: string }> = {
+  saqee: { name: 'Frost', mood: 'Clean, clear cold, with nothing crowded' },
+  ballour: { name: 'Crystal', mood: 'A many-coloured sparkle, full of life' },
+  fajr: { name: 'Dawn', mood: 'First light, from the dark into warmth' },
+  hibr: { name: 'Ink', mood: 'Black ink on paper, and your words are the hero' },
+  waraqa: { name: 'Paper', mood: 'Paper and ink, without the noise' },
+  badira: { name: 'Sprout', mood: 'The first green shoot, and you at the beginning' },
+  thurayya: { name: 'Pleiades', mood: 'Many small stars, shining together' },
+  rafif: { name: 'Flutter', mood: 'A light flutter of air, with room for everything' },
+  siq: { name: 'The Siq', mood: 'A passage carved in rock, with light at its end' },
+  takwin: { name: 'Composition', mood: 'Simple shapes, arranged with intent' },
+  muheet: { name: 'Ocean', mood: 'A calm deep, with light falling from above' },
+  fayi: { name: 'Shade', mood: 'Afternoon light, and a lengthening shadow' },
+  himma: { name: 'Drive', mood: 'Drive and passion that wait for no one' },
+  mada: { name: 'Range', mood: 'A quiet signal that reaches far' },
+  tesla: { name: 'Tesla', mood: 'Pure electricity, an arc leaping the gap' },
+  sakura: { name: 'Sakura', mood: 'Cherry blossom, and a calm with room in it' },
+  naseem: { name: 'Breeze', mood: 'Air and open space' },
+  mashrabiya: { name: 'Mashrabiya', mood: 'Carved wood, with light seeping through' },
+  newyork: { name: 'New York', mood: 'Towers and lights that never sleep' },
+  alam: { name: 'World', mood: 'The map of the world, and you a point on it' },
+  fann: { name: 'Art', mood: 'A gallery, and you its first painting' },
+  majlis: { name: 'Majlis', mood: 'A meeting table, and you at its head' },
+  iman: { name: 'Faith', mood: 'A light in the heart that never goes out' },
+  zibaq: { name: 'Mercury', mood: 'Liquid metal that takes any shape and never breaks' },
+  cassette: { name: 'Cassette', mood: 'An eighties night, and a tape that never stops' },
+}
+
+/** The template's name in the reader's language (Arabic is the fallback). */
+export function templateName(t: Template, lang: 'ar' | 'en'): string {
+  return lang === 'en' ? (EN[t.id]?.name ?? t.name) : t.name
+}
+
+/** The template's one-line mood in the reader's language. */
+export function templateMood(t: Template, lang: 'ar' | 'en'): string {
+  return lang === 'en' ? (EN[t.id]?.mood ?? t.mood) : t.mood
 }

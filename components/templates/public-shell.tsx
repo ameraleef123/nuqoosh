@@ -1,13 +1,13 @@
 'use client'
 
 import { TemplateRenderer } from './renderer'
-import { LangToggle, ThemeToggle } from '@/components/toggles'
 import { useLang } from '@/components/providers'
 import type { Profile } from '@/lib/schema'
 import { getTemplate } from '@/lib/templates'
 
 /**
- * The public page shell: the template plus the visitor's two controls.
+ * The public page shell: the template with its own site bar (name, section
+ * links, language and theme), drawn inside the template so it matches it.
  *
  * Language is client state because the same URL serves both languages — there
  * are no /ar and /en routes. The page is still prerendered to static HTML in
@@ -18,12 +18,6 @@ export function PublicShell({ profile }: { profile: Profile }) {
   const template = getTemplate(profile.templateId)
 
   return (
-    <>
-      <div className="fixed inset-block-start-4 inset-inline-end-4 z-50 flex gap-2">
-        <LangToggle />
-        <ThemeToggle />
-      </div>
-      <TemplateRenderer profile={profile} template={template} lang={lang} />
-    </>
+    <TemplateRenderer profile={profile} template={template} lang={lang} nav="sticky" />
   )
 }

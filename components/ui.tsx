@@ -1,4 +1,4 @@
-import type { ReactNode, ElementType, HTMLAttributes } from 'react'
+import type { CSSProperties, ReactNode, ElementType, HTMLAttributes } from 'react'
 import { cn } from '@/lib/cn'
 
 /* ── Mesh background ───────────────────────────────────────────────────────
@@ -67,6 +67,10 @@ export function Mesh() {
           ['--orb-dy' as string]: '-5%',
         }}
       />
+      {/* Colour chapters, crossfaded by the scroll timeline (globals.css). */}
+      <div className="mesh-ch" data-ch="2" />
+      <div className="mesh-ch" data-ch="3" />
+      <div className="mesh-ch" data-ch="4" />
     </div>
   )
 }
@@ -118,12 +122,26 @@ export function Wordmark({
   title?: string
 }) {
   return (
-    <span className={cn('inline-flex items-baseline gap-2', className)}>
+    <span className={cn('inline-flex items-center gap-2.5', className)}>
+      {/* The brand mark: the owner's logo (public/brand), a ن in carved rings.
+          It is a picture, so the word beside it stays the accessible name. */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- a 6 KB static mark; next/image adds nothing here */}
+      <img
+        src="/brand/nuqush-logo-160.webp"
+        alt=""
+        aria-hidden="true"
+        width={40}
+        height={40}
+        className="block size-10 shrink-0 rounded-[11px] shadow-[0_2px_10px_rgba(240,104,62,0.35)]"
+      />
+      {/* The word follows the page language (owner, 2026-10-04: «اللوجو ما
+          بترجم»). Both are rendered and CSS shows the one matching <html lang>,
+          so the server HTML is right on first paint with no flicker. */}
       <svg
         viewBox="0 0 160 64"
         role="img"
         aria-label={title}
-        className="block h-9 w-auto"
+        className="wordmark-ar block h-9 w-auto"
         style={{ color: 'currentColor' }}
       >
         <text
@@ -141,13 +159,18 @@ export function Wordmark({
           نُقوش
         </text>
       </svg>
+      <span lang="en" dir="ltr" className="wordmark-en text-[1.375rem] font-extrabold tracking-[-0.01em]">
+        Nuqoosh
+      </span>
       {withLatin ? (
         <span
           lang="en"
           dir="ltr"
-          className="text-[0.6875rem] uppercase tracking-[0.18em] opacity-60"
+          // Hidden on phones: beside the mark, the word and two toggles it
+          // pushed a 360px header past the screen edge.
+          className="wordmark-latin hidden text-[0.6875rem] uppercase tracking-[0.18em] opacity-60 sm:inline"
         >
-          Nuqush
+          Nuqoosh
         </span>
       ) : null}
     </span>
@@ -175,14 +198,16 @@ export function SectionHeading({
 export function Reveal({
   children,
   className,
+  style,
   as: Tag = 'div',
 }: {
   children: ReactNode
   className?: string
+  style?: CSSProperties
   as?: ElementType
 }) {
   return (
-    <Tag data-reveal className={className}>
+    <Tag data-reveal className={className} style={style}>
       {children}
     </Tag>
   )

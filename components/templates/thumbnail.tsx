@@ -158,7 +158,11 @@ export function TemplateThumb({
               )}
               style={{ background: 'var(--nq-highlight)', color: 'var(--nq-on-highlight)' }}
             >
-              {t('courseProject', lang)}
+              {/* The project's real kind, never a blanket «مشروع مساق». */}
+              {t(
+                project.kind === 'team' ? 'teamProject' : project.kind === 'personal' ? 'personalProject' : 'courseProject',
+                lang
+              )}
             </span>
           </div>
           <p

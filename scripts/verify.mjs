@@ -32,8 +32,8 @@ step('content rules on built HTML', () => {
     if (!existsSync(p)) throw new Error(`missing ${p}`)
     return readFileSync(p, 'utf8').replace(/<script[\s\S]*?<\/script>/g, '')
   }
-  const a = read('layan-shawabkeh.html') // no experience — the default case
-  const b = read('omar-rawashdeh.html') // everything populated
+  const a = read('sample-student.html') // no experience — the default case
+  const b = read('amer-alief.html') // everything populated
 
   const checks = [
     ['no-experience: experience section absent', !a.includes('خبرة عملية')],

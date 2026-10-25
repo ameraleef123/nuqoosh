@@ -59,7 +59,7 @@ export default function NewPage() {
             <Wordmark withLatin />
           </Link>
           <div className="flex items-center gap-2">
-            <LangToggle />
+            <LangToggle compact />
             <ThemeToggle />
           </div>
         </div>

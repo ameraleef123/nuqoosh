@@ -13,7 +13,6 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { ArrowRight, Rocket } from 'lucide-react'
 import { TemplateRenderer } from '@/components/templates/renderer'
-import { LangToggle, ThemeToggle } from '@/components/toggles'
 import { useLang } from '@/components/providers'
 import { getTemplate, TEMPLATES } from '@/lib/templates'
 import { loadDraft, saveDraft, type Draft } from '@/lib/draft'
@@ -36,9 +35,15 @@ export default function ReviewPage() {
   const [draft, setDraft] = useState<Draft | null | undefined>(undefined)
   const [publishing, setPublishing] = useState(false)
   const [hint, setHint] = useState<string | null>(null)
+  // Publishing is admin-only until launch; hidden until the server says yes.
+  const [canPublish, setCanPublish] = useState(false)
 
   useEffect(() => {
     setDraft(loadDraft())
+    fetch('/api/admin', { cache: 'no-store' })
+      .then((r) => r.json())
+      .then((s: { canPublish?: boolean }) => setCanPublish(!!s.canPublish))
+      .catch(() => setCanPublish(false))
   }, [])
 
   if (draft === undefined) return null
@@ -120,7 +125,7 @@ export default function ReviewPage() {
             ملف ثاني
           </Link>
 
-          <nav aria-label="تبديل القالب" className="flex flex-wrap gap-1.5">
+          <nav aria-label="تبديل القالب" className="tpl-strip">
             {TEMPLATES.map((tpl) => (
               <button
                 key={tpl.id}
@@ -128,7 +133,7 @@ export default function ReviewPage() {
                 onClick={() => pick(tpl.id)}
                 aria-pressed={tpl.id === template.id}
                 className={cn(
-                  'inline-flex min-h-11 items-center rounded-[var(--nq-radius-md)] border px-3 text-sm font-medium transition-colors duration-200',
+                  'inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-[var(--nq-radius-md)] border px-3 text-sm font-medium transition-colors duration-200',
                   tpl.id === template.id ? 'border-transparent' : 'border-[var(--nq-border)] hover:border-[var(--nq-border-strong)]'
                 )}
                 style={tpl.id === template.id ? { background: 'var(--nq-accent)', color: 'var(--nq-on-accent)' } : undefined}
@@ -139,18 +144,18 @@ export default function ReviewPage() {
           </nav>
 
           <div className="flex items-center gap-2">
-            <LangToggle />
-            <ThemeToggle />
-            <button
-              type="button"
-              onClick={() => void publish()}
-              disabled={publishing}
-              className="inline-flex min-h-11 items-center gap-2 rounded-[var(--nq-radius-md)] px-5 font-semibold transition-opacity duration-200 disabled:opacity-60"
-              style={{ background: 'var(--nq-accent)', color: 'var(--nq-on-accent)' }}
-            >
-              <Rocket size={17} aria-hidden="true" />
-              {publishing ? 'عم ننشر…' : draft.published ? 'حدّث الصفحة' : 'انشر'}
-            </button>
+            {canPublish ? (
+              <button
+                type="button"
+                onClick={() => void publish()}
+                disabled={publishing}
+                className="inline-flex min-h-11 items-center gap-2 rounded-[var(--nq-radius-md)] px-5 font-semibold transition-opacity duration-200 disabled:opacity-60"
+                style={{ background: 'var(--nq-accent)', color: 'var(--nq-on-accent)' }}
+              >
+                <Rocket size={17} aria-hidden="true" />
+                {publishing ? 'عم ننشر…' : draft.published ? 'حدّث الصفحة' : 'انشر'}
+              </button>
+            ) : null}
           </div>
         </div>
 
@@ -168,7 +173,7 @@ export default function ReviewPage() {
         </div>
       </div>
 
-      <TemplateRenderer profile={draft.profile} template={template} lang={lang} />
+      <TemplateRenderer profile={draft.profile} template={template} lang={lang} nav="static" />
     </>
   )
 }
