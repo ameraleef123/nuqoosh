@@ -11,6 +11,7 @@ import Link from 'next/link'
 import { FileText, Upload } from 'lucide-react'
 import { Glass, Mesh, Wordmark } from '@/components/ui'
 import { LangToggle, ThemeToggle } from '@/components/toggles'
+import { TEMPLATES } from '@/lib/templates'
 import { saveDraft } from '@/lib/draft'
 import { cn } from '@/lib/cn'
 
@@ -34,7 +35,10 @@ export default function NewPage() {
           setState({ kind: 'error', message: json.error ?? 'صار خطأ.' })
           return
         }
-        saveDraft({ ...json, importedAt: new Date().toISOString() })
+        const requested = new URLSearchParams(window.location.search).get('template')
+        const selected = TEMPLATES.find(tpl => tpl.id === requested)
+        const profile = selected ? { ...json.profile, templateId: selected.id } : json.profile
+        saveDraft({ ...json, profile, importedAt: new Date().toISOString() })
         router.push('/new/review')
       } catch {
         setState({ kind: 'error', message: 'انقطع الاتصال. جرّب مرّة ثانية.' })

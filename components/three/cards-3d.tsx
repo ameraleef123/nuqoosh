@@ -48,6 +48,7 @@ export function Cards3D({
   const pick = useRef(onPick)
   pick.current = onPick
   const [on, setOn] = useState(false)
+  const [ringAvailable, setRingAvailable] = useState(false)
 
   const cards = useMemo(
     () =>
@@ -76,6 +77,7 @@ export function Cards3D({
         else window.clearTimeout(id)
       }
     }
+    setRingAvailable(true)
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -118,7 +120,7 @@ export function Cards3D({
   }, [on, layout, cards, lang])
 
   return (
-    <div ref={wrap} className={className} data-on={on ? '' : undefined} aria-hidden={layout === 'tunnel' ? true : undefined}>
+    <div ref={wrap} className={className} data-on={on ? '' : undefined} data-ring-available={layout === 'ring' && ringAvailable ? '' : undefined} aria-hidden={layout === 'tunnel' ? true : undefined}>
       {on ? (
         <canvas
           ref={canvas}

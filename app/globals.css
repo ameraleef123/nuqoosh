@@ -2716,7 +2716,7 @@ html:not([lang='en']) .wordmark-en {
   display: block;
   block-size: 0;
 }
-.gal-ring[data-on] {
+.gal-ring[data-ring-available] {
   position: relative;
   block-size: clamp(20rem, 32vw, 26rem);
   margin-block: 0 2.25rem;

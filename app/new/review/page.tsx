@@ -14,9 +14,9 @@ import { useRouter } from 'next/navigation'
 import { ArrowRight, Rocket } from 'lucide-react'
 import { TemplateRenderer } from '@/components/templates/renderer'
 import { useLang } from '@/components/providers'
-import { getTemplate, TEMPLATES } from '@/lib/templates'
+import { getTemplate, templateName, TEMPLATES } from '@/lib/templates'
 import { loadDraft, saveDraft, type Draft } from '@/lib/draft'
-import { cn } from '@/lib/cn'
+import { ChevronDown } from 'lucide-react'
 
 const LABEL: Record<string, string> = {
   about: 'نبذة',
@@ -29,8 +29,14 @@ const LABEL: Record<string, string> = {
   links: 'التواصل',
 }
 
+const EN_LABEL: Record<string, string> = {
+  about: 'About', education: 'Education', projects: 'Projects', volunteering: 'Volunteering',
+  activities: 'Activities', experience: 'Experience', skills: 'Skills', links: 'Contact',
+}
+
 export default function ReviewPage() {
   const { lang } = useLang()
+  const ar = lang === 'ar'
   const router = useRouter()
   const [draft, setDraft] = useState<Draft | null | undefined>(undefined)
   const [publishing, setPublishing] = useState(false)
@@ -50,15 +56,16 @@ export default function ReviewPage() {
   if (draft === null) {
     return (
       <main className="container-page py-20 text-center">
-        <p className="mb-4 text-lg">ما في مسوّدة على هالجهاز.</p>
+        <p className="mb-4 text-lg">{ar ? 'لا توجد مسوّدة محفوظة على هذا الجهاز.' : 'There is no saved draft on this device.'}</p>
         <Link href="/new" className="underline underline-offset-4">
-          ارجع وارمي سيرتك
+          {ar ? 'ارفع سيرتك الذاتية' : 'Upload your CV'}
         </Link>
       </main>
     )
   }
 
   const template = getTemplate(draft.profile.templateId)
+  const names = ar ? LABEL : EN_LABEL
   const missing = Object.keys(LABEL).filter((k) => !draft.found.includes(k))
 
   const pick = (id: string) => {
@@ -122,28 +129,18 @@ export default function ReviewPage() {
         <div className="container-page flex min-h-16 flex-wrap items-center justify-between gap-3 py-2">
           <Link href="/new" className="inline-flex min-h-11 items-center gap-1.5 text-sm font-medium">
             <ArrowRight size={17} className="icon-flip" aria-hidden="true" />
-            ملف ثاني
+            {ar ? 'ملف آخر' : 'Another CV'}
           </Link>
 
-          <nav aria-label="تبديل القالب" className="tpl-strip">
-            {TEMPLATES.map((tpl) => (
-              <button
-                key={tpl.id}
-                type="button"
-                onClick={() => pick(tpl.id)}
-                aria-pressed={tpl.id === template.id}
-                className={cn(
-                  'inline-flex min-h-11 shrink-0 items-center whitespace-nowrap rounded-[var(--nq-radius-md)] border px-3 text-sm font-medium transition-colors duration-200',
-                  tpl.id === template.id ? 'border-transparent' : 'border-[var(--nq-border)] hover:border-[var(--nq-border-strong)]'
-                )}
-                style={tpl.id === template.id ? { background: 'var(--nq-accent)', color: 'var(--nq-on-accent)' } : undefined}
-              >
-                {tpl.name}
-              </button>
-            ))}
-          </nav>
+          <label className="review-picker">
+            <span className="sr-only">{ar ? 'اختيار القالب' : 'Choose template'}</span>
+            <select value={template.id} onChange={event => pick(event.target.value)} disabled={publishing}>
+              {TEMPLATES.map(tpl => <option key={tpl.id} value={tpl.id}>{templateName(tpl, lang)}</option>)}
+            </select>
+            <ChevronDown size={16} aria-hidden="true" />
+          </label>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 empty:hidden">
             {canPublish ? (
               <button
                 type="button"
@@ -153,27 +150,21 @@ export default function ReviewPage() {
                 style={{ background: 'var(--nq-accent)', color: 'var(--nq-on-accent)' }}
               >
                 <Rocket size={17} aria-hidden="true" />
-                {publishing ? 'عم ننشر…' : draft.published ? 'حدّث الصفحة' : 'انشر'}
+                {publishing ? (ar ? 'جارٍ النشر…' : 'Publishing…') : draft.published ? (ar ? 'حدّث الصفحة' : 'Update page') : (ar ? 'انشر' : 'Publish')}
               </button>
             ) : null}
           </div>
         </div>
 
-        {/* The honesty line. Never "you are missing X" — just what we read. */}
-        <div className="container-page text-[var(--nq-muted-foreground)] flex flex-wrap items-center gap-x-4 gap-y-1 pb-3 text-sm">
-          <span>
-            قرينا: {draft.found.filter((k) => LABEL[k]).map((k) => LABEL[k]).join('، ') || 'الاسم بس'}.
-          </span>
-          {missing.length ? <span>باقي بتعبّيه بالخطوات: {missing.map((k) => LABEL[k]).join('، ')}.</span> : null}
-          {hint ? (
-            <span role="status" className="basis-full">
-              {hint}
-            </span>
-          ) : null}
-        </div>
+        {hint && <p role="status" className="container-page pb-2 text-sm">{hint}</p>}
       </div>
 
-      <TemplateRenderer profile={draft.profile} template={template} lang={lang} nav="static" />
+      <details className="container-page py-2 text-sm">
+        <summary className="cursor-pointer">{ar ? 'تفاصيل استيراد السيرة' : 'CV import details'}</summary>
+        <p className="mt-2">{ar ? 'تعرّفنا على ' : 'Recognised: '}{draft.found.filter(k => names[k]).map(k => names[k]).join(ar ? '، ' : ', ') || (ar ? 'الاسم فقط' : 'name only')}.</p>
+        {missing.length > 0 && <p>{ar ? 'لم نتعرّف على ' : 'Not recognised: '}{missing.map(k => names[k]).join(ar ? '، ' : ', ')}.</p>}
+      </details>
+      <TemplateRenderer key={template.id} profile={draft.profile} template={template} lang={lang} nav="static" />
     </>
   )
 }

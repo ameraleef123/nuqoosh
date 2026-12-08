@@ -97,7 +97,7 @@ export function PreviewShell({ templateId, profile }: { templateId: string; prof
             </div>
 
             <div className="pv-end">
-              <Link href="/new" className="pv-cta">
+              <Link href={`/new?template=${template.id}`} className="pv-cta">
                 <span className="pv-cta-long">{t.cta}</span>
                 <span className="pv-cta-short">{t.ctaShort}</span>
                 <ArrowRight size={16} className="icon-flip" aria-hidden="true" />

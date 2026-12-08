@@ -13,10 +13,10 @@ import type { SectionOrderVariant } from './profile'
  * block in scripts/contrast.py.
  */
 
-export type TemplateBackground = 'frost' | 'prism' | 'dawn' | 'ink' | 'paper' | 'sprout' | 'night' | 'air' | 'stone' | 'grid' | 'deep' | 'shade' | 'spark' | 'signal' | 'volt' | 'bloom' | 'breeze' | 'lattice' | 'city' | 'atlas' | 'gallery' | 'boardroom' | 'soul' | 'mercury' | 'synth'
+export type TemplateBackground = 'frost' | 'prism' | 'dawn' | 'ink' | 'paper' | 'sprout' | 'night' | 'air' | 'stone' | 'grid' | 'deep' | 'shade' | 'spark' | 'signal' | 'volt' | 'bloom' | 'breeze' | 'lattice' | 'city' | 'atlas' | 'gallery' | 'boardroom' | 'soul' | 'mercury' | 'synth' | 'stationery' | 'crease' | 'galaxy'
 export type TemplateMotion = 'crisp' | 'drift' | 'rise' | 'editorial' | 'glow' | 'soft'
-export type HeroLayout = 'centered' | 'split' | 'stacked' | 'editorial' | 'feature' | 'cover' | 'orbit' | 'ribbon' | 'gate' | 'blocks' | 'porthole' | 'sunlit' | 'breakout' | 'coil' | 'mast' | 'hanging' | 'kite' | 'screen' | 'window' | 'pin' | 'frame' | 'table' | 'seedling' | 'heart' | 'droplet' | 'tape'
-export type ProjectCardShape = 'panel' | 'tile' | 'list' | 'ledger' | 'branch' | 'lume' | 'float' | 'carved' | 'block' | 'pebble' | 'cast' | 'ember' | 'ping' | 'live' | 'petal' | 'slat' | 'inlay' | 'marquee' | 'legend' | 'poster' | 'brief' | 'halo' | 'chrome' | 'vhs'
+export type HeroLayout = 'centered' | 'split' | 'stacked' | 'editorial' | 'feature' | 'cover' | 'orbit' | 'ribbon' | 'gate' | 'blocks' | 'porthole' | 'sunlit' | 'breakout' | 'coil' | 'mast' | 'hanging' | 'kite' | 'screen' | 'window' | 'pin' | 'frame' | 'table' | 'seedling' | 'heart' | 'droplet' | 'tape' | 'postcard' | 'origami' | 'observatory'
+export type ProjectCardShape = 'panel' | 'tile' | 'list' | 'ledger' | 'branch' | 'lume' | 'float' | 'carved' | 'block' | 'pebble' | 'cast' | 'ember' | 'ping' | 'live' | 'petal' | 'slat' | 'inlay' | 'marquee' | 'legend' | 'poster' | 'brief' | 'halo' | 'chrome' | 'vhs' | 'envelope' | 'pleat' | 'exposure'
 export type GlassIntensity = 'subtle' | 'default' | 'strong'
 
 /** How the sections below the hero are arranged. */
@@ -881,6 +881,54 @@ export const TEMPLATES: Template[] = [
     layout: 'stack',
     fonts: { display: 'almarai', body: 'plex-arabic' },
   },
+  {
+    id: 'bareed',
+    name: 'بريد',
+    mood: 'رسالة على ورق عاجي، تحمل صورتك مكان الطابع',
+    lean: 'light',
+    free: false,
+    built: true,
+    background: 'stationery',
+    glass: 'subtle',
+    motion: 'editorial',
+    hero: 'postcard',
+    card: 'envelope',
+    order: 'A',
+    layout: 'stack',
+    fonts: { display: 'amiri', body: 'plex-arabic' },
+  },
+  {
+    id: 'mizwa',
+    name: 'مِزواة',
+    mood: 'طائر من ورق الشمس، يختبئ بين طيّاته ثعلب',
+    lean: 'dark',
+    free: false,
+    built: true,
+    background: 'crease',
+    glass: 'subtle',
+    motion: 'crisp',
+    hero: 'origami',
+    card: 'pleat',
+    order: 'A',
+    layout: 'stack',
+    fonts: { display: 'cairo', body: 'plex-arabic' },
+  },
+  {
+    id: 'fadaa',
+    name: 'فضاء',
+    mood: 'رحلة بين المجرّات، لكلّ محطّة فيها كوكب',
+    lean: 'dark',
+    free: false,
+    built: true,
+    background: 'galaxy',
+    glass: 'subtle',
+    motion: 'soft',
+    hero: 'observatory',
+    card: 'exposure',
+    order: 'A',
+    layout: 'stack',
+    fonts: { display: 'cairo', body: 'plex-arabic' },
+  },
 ]
 
 /* ── The remaining 23 identities (Phase 5) ───────────────────────────────────
@@ -931,6 +979,9 @@ export function getTemplate(id: string): Template {
    ────────────────────────────────────────────────────────────────────────── */
 
 const EN: Record<string, { name: string; mood: string }> = {
+  fadaa: { name: 'Space', mood: 'A journey through spiral galaxies, with a planet at every stop' },
+  mizwa: { name: 'Fold', mood: 'A sunlit paper bird with a fox hidden in its folds' },
+  bareed: { name: 'Postcard', mood: 'A note on ivory paper, with your portrait on the stamp' },
   saqee: { name: 'Frost', mood: 'Clean, clear cold, with nothing crowded' },
   ballour: { name: 'Crystal', mood: 'A many-coloured sparkle, full of life' },
   fajr: { name: 'Dawn', mood: 'First light, from the dark into warmth' },

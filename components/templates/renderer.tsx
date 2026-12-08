@@ -42,6 +42,9 @@ import { Atrium } from './atrium'
 import { SoulSky, RadiantHeart } from './soul'
 import { MercuryStudio, LiquidDrop } from './mercury'
 import { SynthHorizon, Cassette } from './cassette'
+import { Postmark } from './postmark'
+import { FoldStage } from './origami'
+import { Planet, SpaceSky, Spiral } from './observatory'
 import { LabYard } from './lab'
 import { ArtMarks, ArtMarkAt } from './arts'
 import { MeetingTable } from './boardroom'
@@ -108,9 +111,9 @@ export function RevealObserver({ scope }: { scope: React.RefObject<HTMLElement |
     const io = new IntersectionObserver(
       (entries) => {
         for (const e of entries) {
-          // play on enter, reverse on leave — matches toggleActions
-          // 'play none none reverse' from the skill's Scroll Reveal preset.
-          e.target.classList.toggle('is-in', e.isIntersecting)
+          if (!e.isIntersecting) continue
+          e.target.classList.add('is-in')
+          io.unobserve(e.target)
         }
       },
       { rootMargin: '0px 0px -10% 0px', threshold: 0.01 }
@@ -426,7 +429,7 @@ function SectionShell({
   if (stacked || wide) {
     return (
       <section id={id} data-reveal className={cn('scroll-mt-24', span > 1 && `span-${span}`)}>
-        <div className={cn(GLASS[glass as Template['glass']], 'tilt h-full p-6 md:p-8')} data-tilt>
+        <div className={cn(GLASS[glass as Template['glass']], 'section-panel h-full p-6 md:p-8')}>
           <div className="mb-5 flex items-start justify-between gap-4">
             {/* min-w-0: a long heading in a narrow bento tile pushed the art
                 past the card edge instead of wrapping. */}
@@ -444,7 +447,7 @@ function SectionShell({
   // `transform: none` end state would cancel the tilt.
   return (
     <section id={id} data-reveal className={cn('scroll-mt-24', span > 1 && `span-${span}`)}>
-      <div className={cn(GLASS[glass as Template['glass']], 'tilt h-full p-6 md:p-8')} data-tilt>
+      <div className={cn(GLASS[glass as Template['glass']], 'section-panel h-full p-6 md:p-8')}>
         {/* At full width a stacked heading leaves short sections — education,
             skills, contact — hugging one edge with a field of empty space
             beside them. Giving the heading its own column fills the card and
@@ -1325,6 +1328,55 @@ function Hero({ profile, template, lang }: RenderProps) {
     )
   }
 
+  if (template.hero === 'observatory') {
+    return (
+      <header className="galaxy-hero">
+        <div className="space-hero-worlds" aria-hidden="true"><Spiral /><Planet kind="ringed" /><Planet kind="moon" /></div>
+        <div className="galaxy-profile">
+          <Avatar profile={profile} lang={lang} />
+          <div className="galaxy-bio">
+            <div data-hero-item>{headline}</div>
+            <div data-hero-item>{tagline}</div>
+            {pills}
+            <div data-hero-item>{about}</div>
+          </div>
+        </div>
+      </header>
+    )
+  }
+
+  if (template.hero === 'origami') {
+    return (
+      <header className="fold-cover">
+        <div className="fold-bio">
+          <Avatar profile={profile} lang={lang} />
+          <div data-hero-item>{headline}</div>
+          <div data-hero-item>{tagline}</div>
+          {pills}
+          <div data-hero-item>{about}</div>
+        </div>
+        <FoldStage lang={lang} />
+      </header>
+    )
+  }
+
+  if (template.hero === 'postcard') {
+    return (
+      <header className="postcard-sheet">
+        <div className="postcard-message">
+          <div data-hero-item>{headline}</div>
+          <div data-hero-item>{tagline}</div>
+          <div data-hero-item>{about}</div>
+          {pills}
+        </div>
+        <div className="postcard-address">
+          <div className="postcard-stamp"><Avatar profile={profile} lang={lang} /></div>
+          <Postmark />
+        </div>
+      </header>
+    )
+  }
+
   if (template.hero === 'tape') {
     // كاسيت: a cassette with the name on its label, reels turning, an
     // equaliser beneath, and the portrait stuck on like a sticker.
@@ -1474,6 +1526,10 @@ function ProjectItem({
     // A polished steel bezel, one sheen across it on hover.
     return <li className="chrome-card">{body}</li>
   }
+  if (shape === 'envelope') return <li className="postcard-envelope">{body}</li>
+  if (shape === 'pleat') return <li className="fold-project">{body}</li>
+  if (shape === 'exposure') return <li className="galaxy-project">{body}</li>
+
   if (shape === 'vhs') {
     // A tape box: split neon edge, scanlines, a tracking bar on hover.
     return <li className="vhs-card">{body}</li>
@@ -1615,6 +1671,9 @@ type RenderProps = { profile: Profile; template: Template; lang: Lang }
 /** Every section carries `sec-{key}`, so the site nav can link to it. */
 function Section(props: RenderProps & { which: SectionKey }) {
   const el = SectionBody(props)
+  if (el && props.template.background === 'galaxy') {
+    return cloneElement(el, { id: "sec-" + props.which, art: <Planet kind={props.which} />, artSide: 'start' })
+  }
   return el ? cloneElement(el, { id: `sec-${props.which}` }) : null
 }
 
@@ -2092,7 +2151,7 @@ export function TemplateRenderer({
       data-bg-fit={template.media?.backgroundFit}
       data-preview={preview ? 'true' : undefined}
     >
-      <Background template={template} />
+      {template.background === 'galaxy' ? <SpaceSky lang={lang} /> : <Background template={template} />}
       <RevealObserver scope={scope} />
 
       {template.media?.corner ? (

@@ -100,7 +100,7 @@ function TemplateBand({
       data-preview="true"
       aria-labelledby={`tpl-${template.id}-name`}
     >
-      <div className="tpl-bg sa-parallax" data-bg={template.background} aria-hidden="true">
+      <div className="tpl-bg" data-bg={template.background} aria-hidden="true">
         {template.background === 'dawn' ? <span className="tpl-sky" /> : null}
         <span
           className="orb"
@@ -138,17 +138,17 @@ function TemplateBand({
       </div>
       <span className="band-veil" aria-hidden="true" />
 
-      <div className="tpl-content sa-3d container-page grid items-center gap-8 py-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:py-20">
-        <div data-reveal className="sa-slide">
+      <div className="tpl-content container-page grid items-center gap-8 py-14 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.6fr)] lg:py-20">
+        <div data-reveal>
           {/* The meta text sits on the design system's own surface (.glass),
               measured at 6.32:1 at worst across every band and theme. */}
-          <div className="glass tilt spot rounded-[var(--nq-radius-lg)] p-6 md:p-8" data-tilt style={{ ['--tilt-max' as string]: 3 }}>
+          <div className="glass rounded-[var(--nq-radius-lg)] p-6 md:p-8">
             <p className="text-[var(--nq-muted-foreground)] mb-1 text-sm font-semibold tracking-wide">
               {g.number(formatNumber(index + 1, lang))}
             </p>
             <h2
               id={`tpl-${template.id}-name`}
-              className="sa-title font-extrabold leading-tight [overflow-wrap:anywhere]"
+              className="font-extrabold leading-tight [overflow-wrap:anywhere]"
               style={{
                 fontFamily: lang === 'ar' ? 'var(--font-display)' : undefined,
                 fontSize: nameSize(templateName(template, lang)),
@@ -188,12 +188,8 @@ function TemplateBand({
           </div>
         </div>
 
-        <div data-reveal className="sa-thumb">
-          {/* Tilt sits on an inner wrapper so it never fights the reveal's
-              own transform. */}
-          <div className="tilt glare" data-tilt style={{ ['--tilt-max' as string]: 5 }}>
-            <TemplateThumb template={template} profile={profile} lang={lang} variant="wide" />
-          </div>
+        <div data-reveal>
+          <TemplateThumb template={template} profile={profile} lang={lang} variant="wide" />
         </div>
       </div>
     </section>
@@ -249,7 +245,7 @@ export default function GalleryPage() {
         <div className="container-page">
           {/* The opening: centred title over a huge faded count, the fact
               chips, then the living index below (full-bleed). */}
-          <div className="gal-hero sa-gal-head">
+          <div className="gal-hero">
             <span className="gal-count" aria-hidden="true">
               {count}
             </span>

@@ -4,6 +4,9 @@ import type { Profile } from '@/lib/schema'
 import type { Template } from '@/lib/templates'
 import { formatGpa, formatNumber, resolveField, t, type Lang } from '@/lib/i18n'
 import { cn } from '@/lib/cn'
+import { Postmark } from './postmark'
+import { PaperSculpture } from './origami'
+import { Planet, Spiral } from './observatory'
 
 /**
  * Gallery preview.
@@ -51,7 +54,10 @@ export function TemplateThumb({
   const editorial = template.hero === 'editorial'
 
   const heroBlock = (
-    <div className={cn(editorial ? 'border-b border-[var(--nq-border)] pb-3' : cn(glass, 'p-3'))}>
+    <div className={cn(editorial ? 'border-b border-[var(--nq-border)] pb-3' : cn(glass, 'p-3'), template.hero === 'postcard' && 'postcard-mini')}>
+      {template.hero === 'postcard' && <Postmark />}
+      {template.hero === 'observatory' && <div className="galaxy-mini"><Spiral /><Planet kind="ringed" /></div>}
+      {template.hero === 'origami' && <div className="fold-mini"><PaperSculpture /></div>}
       <p
         className={cn(
           'leading-tight font-extrabold',
@@ -118,6 +124,9 @@ export function TemplateThumb({
       </p>
       <div
         className={cn(
+          template.card === 'envelope' && 'postcard-envelope',
+          template.card === 'pleat' && 'fold-project',
+          template.card === 'exposure' && 'galaxy-project',
           template.card === 'tile' &&
             cn('glass-subtle rounded-[var(--nq-radius-sm)]', wide ? 'p-3' : 'p-2'),
           template.card === 'panel' &&
